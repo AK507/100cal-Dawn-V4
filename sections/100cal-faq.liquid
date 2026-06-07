@@ -1,0 +1,107 @@
+<script src="{{ '100cal-faq.js' | asset_url }}" defer></script>
+
+<style>
+.faq-section {
+  background: var(--cal-white);
+  padding: 100px 80px;
+  border-top: 2px solid var(--cal-black);
+}
+.faq-inner { max-width: 860px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid var(--cal-neutral-light);
+  padding: 28px 0;
+}
+.faq-item:last-child { border-bottom: none; }
+.cal-faq-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+.faq-question {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  line-height: 1.1;
+}
+.cal-faq-chevron {
+  font-size: 20px;
+  color: var(--cal-teal-dark);
+  flex-shrink: 0;
+  margin-left: 16px;
+  transition: transform .25s;
+}
+.faq-answer {
+  display: none;
+  padding-top: 16px;
+}
+.faq-answer p {
+  font-family: var(--cal-font-body);
+  font-size: 16px;
+  color: var(--cal-ink-mid);
+  line-height: 1.7;
+}
+@media (max-width: 767px) {
+  .faq-section { padding: 60px 20px; }
+  .faq-question { font-size: 18px; }
+}
+</style>
+
+<section class="faq-section cal-section">
+  {%- assign eyebrow = section.settings.eyebrow | default: 'Got Questions?' -%}
+  {%- assign title = section.settings.title | default: 'Frequently Asked' -%}
+  {% render '100cal-section-header', eyebrow: eyebrow, title: title %}
+
+  <div class="faq-inner" itemscope itemtype="https://schema.org/FAQPage">
+    {%- for block in section.blocks -%}
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" {{ block.shopify_attributes }}>
+        <button class="cal-faq-btn">
+          <span class="faq-question" itemprop="name">{{ block.settings.question }}</span>
+          <span class="cal-faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">{{ block.settings.answer }}</p>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal FAQ",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Got Questions?" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Frequently Asked" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "FAQ Item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "question", "settings": { "question": "What makes 100CalSnacks different from other protein bars?", "answer": "Most protein bars stop at macros. 100CalSnacks is built around the gut-brain axis — the direct communication highway between your digestive system and your brain. Every bar contains clinically-studied adaptogens like Ashwagandha KSM-66® and prebiotic fiber that work together to reduce cortisol, ease bloating, and calm stress-driven cravings. Exactly 100 clean calories. No sugar alcohols. No compromise." } },
+      { "type": "question", "settings": { "question": "Are 100CalSnacks good for weight loss?", "answer": "Yes — and not just because of the calorie count. At exactly 100 calories with 10g of protein and 5g of fiber per serving, they're designed to satisfy hunger and curb cravings without blowing your budget. Swapping a typical 250-calorie snack for a 100CalSnack saves 150 calories a day — that's roughly 1 lb of fat loss per month from one simple swap." } },
+      { "type": "question", "settings": { "question": "Can I eat these on GLP-1 medications like Ozempic or Wegovy?", "answer": "100CalSnacks are designed with GLP-1 users in mind. When appetite is suppressed, every calorie has to count — which is why we pack 10g of protein, 5g of fiber, and gut-supporting adaptogens into just 100 clean calories. They're gentle on digestion, free of sugar alcohols, and easy to eat even when appetite is low." } },
+      { "type": "question", "settings": { "question": "What is Ashwagandha KSM-66® and why is it in a snack?", "answer": "KSM-66® is the most clinically studied form of Ashwagandha — a root adaptogen that's been shown in peer-reviewed trials to reduce cortisol levels, improve stress resilience, and support cognitive function. By including a therapeutic dose in every snack, we target the root cause of cravings rather than just masking them with sweetness." } },
+      { "type": "question", "settings": { "question": "Are 100CalSnacks vegan and gluten-free?", "answer": "Yes to both. All 100CalSnacks products are 100% plant-based (vegan), certified gluten-free, non-GMO, and free from artificial sweeteners, sugar alcohols, and unnecessary fillers. They're also compatible with clean keto and inflammation-reducing diets." } },
+      { "type": "question", "settings": { "question": "How does gut health affect stress and cravings?", "answer": "Your gut produces roughly 90% of your body's serotonin — the neurotransmitter most associated with mood, calm, and satiety. When the gut microbiome is disrupted, serotonin production drops, cortisol rises, and cravings intensify. 100CalSnacks are formulated with prebiotic fiber to feed beneficial gut bacteria, adaptogens to lower cortisol, and anti-inflammatory ingredients to break that cycle." } }
+    ]
+  },
+  "presets": [{ "name": "100Cal FAQ" }]
+}
+{% endschema %}

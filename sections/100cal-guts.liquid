@@ -1,0 +1,146 @@
+<style>
+.guts-section {
+  background: var(--cal-teal);
+  padding: 120px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.guts-radial {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(ellipse,rgba(0,0,0,.06) 0%,transparent 65%);
+  pointer-events: none;
+}
+.guts-eyebrow {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--cal-teal-dark);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 2;
+}
+.guts-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 64px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  line-height: .92;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 2;
+}
+.guts-sub {
+  font-family: var(--cal-font-body);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.65;
+  color: rgba(0,0,0,.65);
+  max-width: 580px;
+  margin: 0 auto 52px;
+  position: relative;
+  z-index: 2;
+}
+.guts-ctas { display: flex; gap: 16px; justify-content: center; position: relative; z-index: 2; }
+.guts-stats {
+  display: flex;
+  justify-content: center;
+  margin-top: 80px;
+  background: var(--cal-white);
+  border-radius: 16px;
+  padding: 48px 32px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 8px 40px rgba(0,0,0,.12);
+}
+.g-stat {
+  flex: 1;
+  max-width: 200px;
+  text-align: center;
+  padding: 0 40px;
+  border-right: 1px solid rgba(0,0,0,.1);
+}
+.g-stat:last-child { border-right: none; }
+.g-stat-num {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 52px;
+  color: var(--cal-black);
+  line-height: 1;
+}
+.g-stat-lbl {
+  font-family: var(--cal-font-body);
+  font-size: 12px;
+  color: rgba(0,0,0,.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+@media (max-width: 767px) {
+  .guts-section { padding: 80px 24px; }
+  .guts-title { font-size: 40px; }
+  .guts-stats { flex-wrap: wrap; gap: 24px; padding: 32px 16px; }
+  .g-stat { border-right: none; border-bottom: 1px solid rgba(0,0,0,.1); padding: 0 20px 20px; max-width: 100%; }
+  .g-stat:last-child { border-bottom: none; padding-bottom: 0; }
+}
+</style>
+
+<section class="guts-section cal-section">
+  <div class="guts-radial"></div>
+  <div class="guts-eyebrow">{{ section.settings.eyebrow | default: 'Your Brain is in Your Belly' }}</div>
+  <div class="guts-title">{{ section.settings.title | default: 'DO YOU HAVE THE GUTS?' }}</div>
+  <p class="guts-sub">{{ section.settings.subheading | default: "Health isn't a straight line. It's messy, frustrating, and it takes guts — the kind that keeps showing up." }}</p>
+  <div class="guts-ctas">
+    <a href="{{ section.settings.cta1_link | default: '#' }}" class="cal-btn-black">{{ section.settings.cta1_label | default: 'Find My Snack →' }}</a>
+    <a href="{{ section.settings.cta2_link | default: '#' }}" class="cal-btn-ghost-dark">{{ section.settings.cta2_label | default: 'Read the Science' }}</a>
+  </div>
+  <div class="guts-stats">
+    {%- for block in section.blocks -%}
+      <div class="g-stat" {{ block.shopify_attributes }}>
+        <div class="g-stat-num">{{ block.settings.number }}</div>
+        <div class="g-stat-lbl">{{ block.settings.label }}</div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal Guts",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Your Brain is in Your Belly" },
+    { "type": "text", "id": "title", "label": "Title", "default": "DO YOU HAVE THE GUTS?" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" },
+    { "type": "text", "id": "cta1_label", "label": "CTA 1 label", "default": "Find My Snack →" },
+    { "type": "url", "id": "cta1_link", "label": "CTA 1 link" },
+    { "type": "text", "id": "cta2_label", "label": "CTA 2 label", "default": "Read the Science" },
+    { "type": "url", "id": "cta2_link", "label": "CTA 2 link" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number" },
+        { "type": "text", "id": "label", "label": "Label" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "stat", "settings": { "number": "1,200+", "label": "5-Star Reviews" } },
+      { "type": "stat", "settings": { "number": "0g", "label": "Sugar Alcohols" } },
+      { "type": "stat", "settings": { "number": "100", "label": "Clean Calories" } },
+      { "type": "stat", "settings": { "number": "1", "label": "Overqualified Formula" } }
+    ]
+  },
+  "presets": [{ "name": "100Cal Guts" }]
+}
+{% endschema %}

@@ -1,0 +1,93 @@
+<style>
+.label-strip-section {
+  background: var(--cal-black);
+  border-top: 2px solid var(--cal-teal);
+  border-bottom: 2px solid rgba(102,204,204,.25);
+  padding: 0;
+  overflow: hidden;
+}
+.label-strip-inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: nowrap;
+  min-height: 80px;
+}
+.label-strip-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 32px;
+  flex: 1;
+  min-width: 0;
+  transition: background .2s;
+}
+.label-strip-item:hover { background: rgba(102,204,204,.08); }
+.label-strip-icon { font-size: 22px; line-height: 1; }
+.label-strip-label {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.75);
+  white-space: nowrap;
+  text-align: center;
+}
+.label-strip-divider {
+  width: 1px;
+  background: rgba(102,204,204,.18);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+@media (max-width: 767px) {
+  .label-strip-inner { flex-wrap: wrap; min-height: auto; }
+  .label-strip-item { flex: 0 0 50%; padding: 14px 16px; }
+  .label-strip-divider { display: none; }
+}
+</style>
+
+<div class="label-strip-section cal-section">
+  <div class="label-strip-inner">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'item' -%}
+        {%- unless forloop.first -%}<div class="label-strip-divider"></div>{%- endunless -%}
+        <div class="label-strip-item" {{ block.shopify_attributes }}>
+          <div class="label-strip-icon">{{ block.settings.icon }}</div>
+          <div class="label-strip-label">{{ block.settings.label }}</div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "100Cal Label Strip",
+  "tag": "div",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Label Item",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Emoji icon", "default": "🌱" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Non-GMO" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "item", "settings": { "icon": "🌱", "label": "Non-GMO" } },
+      { "type": "item", "settings": { "icon": "✅", "label": "100% Natural" } },
+      { "type": "item", "settings": { "icon": "🌾", "label": "Gluten-Free" } },
+      { "type": "item", "settings": { "icon": "🚫", "label": "No Added Sugars" } },
+      { "type": "item", "settings": { "icon": "⛔", "label": "No Sugar Alcohols" } },
+      { "type": "item", "settings": { "icon": "🥑", "label": "Clean Keto" } },
+      { "type": "item", "settings": { "icon": "🔥", "label": "Inflammation Reducing" } }
+    ]
+  },
+  "presets": [{ "name": "100Cal Label Strip" }]
+}
+{% endschema %}

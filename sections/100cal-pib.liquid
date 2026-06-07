@@ -1,0 +1,125 @@
+<style>
+.pib-section { background: var(--cal-white); padding: 100px 80px; }
+.pib-how-it-works {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 40px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  line-height: 1;
+  text-align: center;
+  margin-top: 32px;
+  margin-bottom: 56px;
+}
+.pib-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 2px;
+  background: var(--cal-black);
+  border: 2px solid var(--cal-black);
+}
+.pib-card { background: var(--cal-white); padding: 36px 28px; transition: background .3s; }
+.pib-card:hover { background: var(--cal-neutral-light); }
+.pib-icon { font-size: 32px; margin-bottom: 16px; }
+.pib-benefit {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 26px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  margin-bottom: 12px;
+  line-height: 1;
+}
+.pib-result {
+  font-family: var(--cal-font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cal-black);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.pib-bar { height: 3px; background: var(--cal-teal); width: 36px; margin-bottom: 14px; }
+.pib-problem {
+  font-family: var(--cal-font-body);
+  font-size: 13px;
+  color: var(--cal-ink-mid);
+  line-height: 1.6;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--cal-neutral-light);
+}
+.pib-ings { display: flex; flex-wrap: wrap; gap: 5px; }
+.pib-ing {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  background: var(--cal-teal-light);
+  color: var(--cal-teal-dark);
+}
+@media (max-width: 767px) {
+  .pib-section { padding: 60px 20px; }
+  .pib-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<section class="pib-section cal-section">
+  {%- assign eyebrow = section.settings.eyebrow | default: 'No Fillers. No Fluff. No Wasted Calories.' -%}
+  {%- assign title = section.settings.title | default: 'Every Calorie<br>Earns Its Place' -%}
+  {% render '100cal-section-header', eyebrow: eyebrow, title: title %}
+  <p class="pib-how-it-works">{{ section.settings.subtitle | default: 'HOW IT WORKS' }}</p>
+
+  <div class="pib-grid">
+    {%- for block in section.blocks -%}
+      <div class="pib-card" {{ block.shopify_attributes }}>
+        <div class="pib-icon">{{ block.settings.icon }}</div>
+        <div class="pib-benefit">{{ block.settings.benefit }}</div>
+        <div class="pib-result">{{ block.settings.result }}</div>
+        <div class="pib-bar"></div>
+        <div class="pib-problem">{{ block.settings.problem }}</div>
+        <div class="pib-ings">
+          {%- assign ings = block.settings.ingredients | split: ',' -%}
+          {%- for ing in ings -%}
+            <span class="pib-ing">{{ ing | strip }}</span>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal How It Works",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "No Fillers. No Fluff. No Wasted Calories." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Every Calorie<br>Earns Its Place" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "HOW IT WORKS" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit Card",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon emoji", "default": "⚡" },
+        { "type": "text", "id": "benefit", "label": "Benefit", "default": "Energy" },
+        { "type": "text", "id": "result", "label": "Result arrow", "default": "→ No Sugar Crash" },
+        { "type": "textarea", "id": "problem", "label": "Problem/description" },
+        { "type": "text", "id": "ingredients", "label": "Ingredients (comma-separated)", "default": "250mg Ashwagandha KSM-66®, Nut Butters, Pea Protein" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "benefit", "settings": { "icon": "⚡", "benefit": "Energy", "result": "→ No Sugar Crash", "problem": "Protein + Adaptogens help deliver steady, crash-free energy instead.", "ingredients": "250mg Ashwagandha KSM-66®, Nut Butters, Pea Protein" } },
+      { "type": "benefit", "settings": { "icon": "🧠", "benefit": "Focus", "result": "→ Clearer thinking", "problem": "When your microbiome is supported, your brain works better too.", "ingredients": "MCT Oil, 250mg Amla Berry, Organic Rosemary" } },
+      { "type": "benefit", "settings": { "icon": "🌱", "benefit": "Digestion", "result": "→ Gut-Friendly Snacking", "problem": "Prebiotic fiber feeds the microbiome and supports smoother digestion.", "ingredients": "Chicory, 250mg Ashwagandha, 0g Sugar Alcohols" } },
+      { "type": "benefit", "settings": { "icon": "🛡️", "benefit": "Cravings", "result": "→ Calm Stress Eating", "problem": "Protein and fiber help steady hunger signals and prevent reactive snacking.", "ingredients": "Low Net Carbs, High Protein, High Fiber" } }
+    ]
+  },
+  "presets": [{ "name": "100Cal How It Works" }]
+}
+{% endschema %}

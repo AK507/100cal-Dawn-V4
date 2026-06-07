@@ -1,0 +1,232 @@
+<style>
+.products-section { background: #EAE9E5; padding: 100px 80px; }
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 2px;
+  background: var(--cal-black);
+  border: 2px solid var(--cal-black);
+  margin-top: 56px;
+}
+.prod-card { background: var(--cal-white); transition: transform .2s; }
+.prod-card:hover { transform: translateY(-4px); }
+.prod-img {
+  aspect-ratio: 1;
+  background: var(--cal-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.prod-img-ph {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 72px;
+  position: relative; z-index: 2;
+}
+.prod-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  z-index: 3;
+}
+.badge-bs { background: var(--cal-orange); color: var(--cal-white); }
+.badge-new { background: var(--cal-teal); color: var(--cal-black); }
+.badge-keto { background: var(--cal-yellow); color: var(--cal-black); }
+.prod-info { padding: 24px 24px 28px; }
+.prod-name {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  margin-bottom: 2px;
+}
+.prod-sub {
+  font-family: var(--cal-font-body);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--cal-ink-light);
+  margin-bottom: 14px;
+}
+.prod-macros { display: flex; justify-content: space-between; margin-bottom: 18px; }
+.pm { text-align: center; flex: 1; }
+.pm-num {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 19px;
+  color: var(--cal-black);
+  line-height: 1;
+}
+.pm-lbl {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cal-ink-light);
+  white-space: nowrap;
+  margin-top: 7px;
+}
+.prod-row { display: flex; align-items: center; justify-content: space-between; }
+.prod-price {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 24px;
+  color: var(--cal-black);
+}
+.prod-rating {
+  font-family: var(--cal-font-body);
+  font-size: 12px;
+  color: var(--cal-ink-light);
+}
+.add-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px;
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--cal-black);
+  color: var(--cal-white);
+  border: none;
+  cursor: pointer;
+  transition: all .2s;
+}
+.add-btn:hover { background: var(--cal-teal); color: var(--cal-black); }
+@media (max-width: 767px) {
+  .products-section { padding: 60px 20px; }
+  .prod-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<section class="products-section cal-section">
+  {%- assign eyebrow = section.settings.eyebrow | default: 'The Full Lineup' -%}
+  {%- assign title = section.settings.title | default: 'Shop 100Cal Snacks' -%}
+  {% render '100cal-section-header', eyebrow: eyebrow, title: title %}
+
+  <div class="prod-grid">
+    {%- if section.settings.collection != blank -%}
+      {%- assign product_collection = collections[section.settings.collection] -%}
+      {%- assign products_to_show = section.settings.products_to_show | default: 3 -%}
+      {%- for product in product_collection.products limit: products_to_show -%}
+        <div class="prod-card">
+          <a href="{{ product.url }}" style="text-decoration:none;color:inherit">
+            <div class="prod-img" style="background:var(--cal-black)">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
+              {%- else -%}
+                <div class="prod-img-ph">{{ product.metafields.custom.emoji | default: '🍫' }}</div>
+              {%- endif -%}
+              {%- if product.tags contains 'best-seller' -%}<span class="prod-badge badge-bs">Best Seller</span>
+              {%- elsif product.tags contains 'new' -%}<span class="prod-badge badge-new">New</span>
+              {%- elsif product.tags contains 'keto' -%}<span class="prod-badge badge-keto">Keto 2.0</span>
+              {%- endif -%}
+            </div>
+          </a>
+          <div class="prod-info">
+            <div class="prod-name">{{ product.title }}</div>
+            <div class="prod-sub">{{ product.type | default: 'Protein Bar' }}</div>
+            <div class="prod-macros">
+              <div class="pm"><div class="pm-num">100</div><div class="pm-lbl">Calories</div></div>
+              <div class="pm"><div class="pm-num">{{ product.metafields.nutrition.protein | default: '5g' }}</div><div class="pm-lbl">Protein</div></div>
+              <div class="pm"><div class="pm-num">{{ product.metafields.nutrition.fiber | default: '4g' }}</div><div class="pm-lbl">Prebiotic Fiber</div></div>
+              <div class="pm"><div class="pm-num">{{ product.metafields.nutrition.net_carbs | default: '2g' }}</div><div class="pm-lbl">Net Carbs</div></div>
+              <div class="pm"><div class="pm-num">0g</div><div class="pm-lbl">Added Sugar</div></div>
+            </div>
+            <div class="prod-row">
+              <div class="prod-price">{{ product.price | money }}</div>
+              <div class="prod-rating">★★★★★ ({{ product.metafields.reviews.count | default: 0 }})</div>
+            </div>
+            <button class="add-btn"
+              data-variant-id="{{ product.first_available_variant.id }}"
+              onclick="
+                fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:{{ product.first_available_variant.id }},quantity:1})})
+                .then(()=>window.location='/cart');
+              ">Add to Cart</button>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        <div class="prod-card" {{ block.shopify_attributes }}>
+          <div class="prod-img" style="background:var(--cal-black)">
+            <div style="position:absolute;inset:0;background:{{ block.settings.bg_gradient | default: 'linear-gradient(135deg,#222,#161616)' }}"></div>
+            <div class="prod-img-ph">{{ block.settings.emoji | default: '🍫' }}</div>
+            {%- if block.settings.badge != blank -%}
+              <span class="prod-badge {{ block.settings.badge_class | default: 'badge-bs' }}">{{ block.settings.badge }}</span>
+            {%- endif -%}
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">{{ block.settings.name | default: 'Product Name' }}</div>
+            <div class="prod-sub">{{ block.settings.sub | default: 'Protein Bar' }}</div>
+            <div class="prod-macros">
+              <div class="pm"><div class="pm-num">100</div><div class="pm-lbl">Calories</div></div>
+              <div class="pm"><div class="pm-num">{{ block.settings.protein | default: '5g' }}</div><div class="pm-lbl">Protein</div></div>
+              <div class="pm"><div class="pm-num">{{ block.settings.fiber | default: '4g' }}</div><div class="pm-lbl">Prebiotic Fiber</div></div>
+              <div class="pm"><div class="pm-num">{{ block.settings.net_carbs | default: '2g' }}</div><div class="pm-lbl">Net Carbs</div></div>
+              <div class="pm"><div class="pm-num">0g</div><div class="pm-lbl">Added Sugar</div></div>
+              <div class="pm"><div class="pm-num">{{ block.settings.adaptogen | default: '250mg' }}</div><div class="pm-lbl">{{ block.settings.adaptogen_label | default: 'Ashwagandha' }}</div></div>
+            </div>
+            <div class="prod-row">
+              <div class="prod-price">{{ block.settings.price | default: '$18.99' }}</div>
+              <div class="prod-rating">★★★★★ {{ block.settings.rating | default: '(96)' }}</div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal Products",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Full Lineup" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Shop 100Cal Snacks" },
+    { "type": "collection", "id": "collection", "label": "Collection (optional — overrides blocks)" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 1, "max": 6, "step": 1, "default": 3 }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Chocolate Brownie" },
+        { "type": "text", "id": "sub", "label": "Sub-type", "default": "Protein Bar" },
+        { "type": "text", "id": "emoji", "label": "Emoji", "default": "🍫" },
+        { "type": "text", "id": "bg_gradient", "label": "Background gradient", "default": "linear-gradient(135deg,#222,#161616)" },
+        { "type": "text", "id": "badge", "label": "Badge text" },
+        { "type": "select", "id": "badge_class", "label": "Badge style", "options": [{"value":"badge-bs","label":"Orange (Best Seller)"},{"value":"badge-new","label":"Teal (New)"},{"value":"badge-keto","label":"Yellow (Keto)"}], "default": "badge-bs" },
+        { "type": "text", "id": "protein", "label": "Protein", "default": "5g" },
+        { "type": "text", "id": "fiber", "label": "Fiber", "default": "4g" },
+        { "type": "text", "id": "net_carbs", "label": "Net Carbs", "default": "2g" },
+        { "type": "text", "id": "adaptogen", "label": "Adaptogen amount", "default": "250mg" },
+        { "type": "text", "id": "adaptogen_label", "label": "Adaptogen label", "default": "Ashwagandha" },
+        { "type": "text", "id": "price", "label": "Price", "default": "$18.99" },
+        { "type": "text", "id": "rating", "label": "Rating text", "default": "(96)" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "product_card", "settings": { "name": "Chocolate Brownie", "sub": "Protein Bar", "emoji": "🍫", "bg_gradient": "linear-gradient(135deg,#222,#161616)", "badge": "Best Seller", "badge_class": "badge-bs", "protein": "5g", "fiber": "4g", "net_carbs": "2g", "adaptogen": "250mg", "adaptogen_label": "Ashwagandha", "price": "$18.99", "rating": "(96)" } },
+      { "type": "product_card", "settings": { "name": "Peanut Butter", "sub": "Protein Bar", "emoji": "🥜", "bg_gradient": "linear-gradient(135deg,#2a1a0a,#1a0f00)", "badge": "New", "badge_class": "badge-new", "protein": "6g", "fiber": "4g", "net_carbs": "3g", "adaptogen": "250mg", "adaptogen_label": "Amla Herb", "price": "$19.49", "rating": "New" } },
+      { "type": "product_card", "settings": { "name": "BBQ Protein Puffs", "sub": "Savory Snack", "emoji": "🌽", "bg_gradient": "linear-gradient(135deg,#1a1200,#0f0a00)", "badge": "Keto 2.0", "badge_class": "badge-keto", "protein": "11g", "fiber": "4g", "net_carbs": "2g", "adaptogen": "250mg", "adaptogen_label": "Ashwagandha", "price": "$24.99", "rating": "(58)" } }
+    ]
+  },
+  "presets": [{ "name": "100Cal Products" }]
+}
+{% endschema %}

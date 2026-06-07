@@ -1,0 +1,176 @@
+<style>
+.gut-brain-section { background: #111010; padding: 100px 80px; }
+.gb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 56px;
+}
+.cycle-wrap { position: relative; width: 100%; aspect-ratio: 1; max-width: 440px; margin: 0 auto; }
+.c-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 74%; height: 74%;
+  border: 2px dashed rgba(102,204,204,.2);
+  border-radius: 50%;
+}
+.c-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 96px; height: 96px;
+  background: var(--cal-teal);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  z-index: 2;
+}
+.c-node {
+  position: absolute;
+  background: #1e1e1e;
+  border: 1px solid rgba(102,204,204,.3);
+  padding: 12px 16px;
+  text-align: center;
+  min-width: 130px;
+}
+.c-node.n1 { top: 4%; left: 50%; transform: translateX(-50%); }
+.c-node.n2 { top: 50%; right: 0; transform: translateY(-50%); }
+.c-node.n3 { bottom: 4%; left: 50%; transform: translateX(-50%); }
+.c-node.n4 { top: 50%; left: 0; transform: translateY(-50%); }
+.cn-label {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--cal-white);
+  line-height: 1.2;
+}
+.cn-sub { font-family: var(--cal-font-body); font-size: 11px; color: rgba(255,255,255,.35); margin-top: 3px; }
+
+.gb-right-eyebrow { color: var(--cal-teal); }
+.gb-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 52px;
+  text-transform: uppercase;
+  color: var(--cal-white);
+  line-height: .92;
+  margin-bottom: 22px;
+}
+.gb-text {
+  font-family: var(--cal-font-body);
+  font-size: 16px;
+  color: rgba(255,255,255,.55);
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+.sol-band {
+  background: rgba(102,204,204,.07);
+  border: 1px solid rgba(102,204,204,.25);
+  padding: 24px 28px;
+  margin-top: 28px;
+}
+.sol-label {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cal-teal);
+  margin-bottom: 14px;
+}
+.sol-ings { display: flex; flex-wrap: wrap; gap: 8px; }
+.sol-ing {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border: 1px solid rgba(102,204,204,.35);
+  color: var(--cal-teal);
+}
+@media (max-width: 767px) {
+  .gut-brain-section { padding: 60px 20px; }
+  .gb-grid { grid-template-columns: 1fr; gap: 48px; }
+  .gb-title { font-size: 36px; }
+  .cycle-wrap { max-width: 320px; }
+}
+</style>
+
+<section class="gut-brain-section cal-section">
+  {%- assign eyebrow = section.settings.eyebrow | default: "The Science Most Brands Won't Explain" -%}
+  {%- assign title = section.settings.title | default: 'The Gut-Brain<br>Connection' -%}
+  {% render '100cal-section-header', eyebrow: eyebrow, title: title, eyebrow_color: 'var(--cal-teal)', title_color: 'var(--cal-white)' %}
+
+  <div class="gb-grid">
+    <div>
+      <div class="cycle-wrap">
+        <div class="c-ring"></div>
+        <div class="c-center">🔄</div>
+        {%- assign nodes = 'n1,n2,n3,n4' | split: ',' -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'cycle_node' -%}
+            <div class="c-node {{ nodes[forloop.index0] }}" {{ block.shopify_attributes }}>
+              <div class="cn-label">{{ block.settings.label }}</div>
+              <div class="cn-sub">{{ block.settings.sub }}</div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="gb-right">
+      <div class="cal-eyebrow gb-right-eyebrow">{{ section.settings.right_eyebrow | default: 'Why This Cycle Matters' }}</div>
+      <div class="gb-title">{{ section.settings.right_title | default: 'Your Gut Makes<br>90% of Your<br>Serotonin.' }}</div>
+      <p class="gb-text">{{ section.settings.right_body | default: "Most people blame themselves when they can't stop stress eating. They shouldn't. When your gut is damaged, your brain chemistry follows — and willpower can't fix biology." }}</p>
+      <div class="sol-band">
+        <div class="sol-label">{{ section.settings.sol_label | default: 'Our Formula Breaks the Cycle' }}</div>
+        <div class="sol-ings">
+          {%- assign sol_ings = section.settings.sol_ings | default: 'Protein → neurotransmitter support,Prebiotic fiber → microbiome health,Adaptogens → cortisol regulation,100 Clean Calories → Built-in portion control' | split: ',' -%}
+          {%- for ing in sol_ings -%}
+            <span class="sol-ing">{{ ing | strip }}</span>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal Gut-Brain",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title", "default": "The Gut-Brain<br>Connection" },
+    { "type": "text", "id": "right_eyebrow", "label": "Right eyebrow", "default": "Why This Cycle Matters" },
+    { "type": "text", "id": "right_title", "label": "Right title", "default": "Your Gut Makes<br>90% of Your<br>Serotonin." },
+    { "type": "textarea", "id": "right_body", "label": "Right body" },
+    { "type": "text", "id": "sol_label", "label": "Solution band label", "default": "Our Formula Breaks the Cycle" },
+    { "type": "text", "id": "sol_ings", "label": "Solution ingredients (comma-separated)", "default": "Protein → neurotransmitter support,Prebiotic fiber → microbiome health,Adaptogens → cortisol regulation,100 Clean Calories → Built-in portion control" }
+  ],
+  "blocks": [
+    {
+      "type": "cycle_node",
+      "name": "Cycle Node",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "sub", "label": "Sub-text" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "cycle_node", "settings": { "label": "Stress", "sub": "Cortisol spikes" } },
+      { "type": "cycle_node", "settings": { "label": "Gut Damage", "sub": "Microbiome disrupted" } },
+      { "type": "cycle_node", "settings": { "label": "Mood Drops", "sub": "Serotonin depleted" } },
+      { "type": "cycle_node", "settings": { "label": "Cravings", "sub": "Ghrelin surges" } }
+    ]
+  },
+  "presets": [{ "name": "100Cal Gut-Brain" }]
+}
+{% endschema %}

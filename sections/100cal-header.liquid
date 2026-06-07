@@ -1,0 +1,765 @@
+{{ 'base.css' | asset_url | stylesheet_tag }}
+{{ '100cal-base.css' | asset_url | stylesheet_tag }}
+<script src="{{ '100cal-nav.js' | asset_url }}" defer></script>
+
+<style>
+/* ── TOPBAR ── */
+.cal-topbar {
+  background: var(--cal-black);
+  color: var(--cal-white);
+  text-align: center;
+  padding: 10px 24px;
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.cal-topbar span { color: var(--cal-teal); margin: 0 12px; }
+
+/* ── DESKTOP NAV ── */
+#cal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: var(--cal-white);
+  border-bottom: 2px solid var(--cal-black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+  height: 72px;
+  transition: box-shadow .2s;
+}
+.cal-nav-brand {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  text-decoration: none;
+}
+.cal-nav-brand em { color: var(--cal-orange); font-style: normal; }
+.cal-nav-links { display: flex; gap: 0; list-style: none; height: 72px; margin: 0; padding: 0; }
+.cal-nav-item { position: relative; display: flex; align-items: center; }
+.cal-nav-link {
+  font-family: var(--cal-font-head);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  text-decoration: none;
+  padding: 0 18px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  transition: color .2s;
+  position: relative;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+.cal-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  background: var(--cal-teal);
+  transform: scaleX(0);
+  transition: transform .2s;
+  transform-origin: left;
+}
+.cal-nav-link:hover,
+.cal-nav-link.active { color: var(--cal-teal-dark); }
+.cal-nav-link:hover::after,
+.cal-nav-link.active::after { transform: scaleX(1); }
+.cal-shop-trigger { gap: 6px; }
+.cal-shop-chevron {
+  font-size: 9px;
+  transition: transform .25s;
+  display: inline-block;
+  color: var(--cal-ink-light);
+  margin-top: 1px;
+}
+.cal-nav-item.open .cal-shop-chevron { transform: rotate(180deg); }
+.cal-nav-item.open .cal-nav-link { color: var(--cal-teal-dark); }
+.cal-nav-item.open .cal-nav-link::after { transform: scaleX(1); }
+
+/* ── NAV CTAs ── */
+.cal-nav-ctas { display: flex; gap: 12px; align-items: center; }
+.cal-nav-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  color: var(--cal-black);
+}
+.cal-cart-bubble {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--cal-orange);
+  color: white;
+  font-size: 9px;
+  font-weight: 900;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cal-font-head);
+}
+
+/* ── MEGA MENU ── */
+.cal-mega-menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: -56px;
+  width: 100vw;
+  max-width: 860px;
+  background: var(--cal-white);
+  border-top: 3px solid var(--cal-teal);
+  box-shadow: 0 16px 48px rgba(15,18,19,.14);
+  display: grid;
+  grid-template-columns: 220px 220px 1fr;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+  z-index: 400;
+}
+.cal-nav-item.open .cal-mega-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+.cal-mm-col { padding: 28px 24px; }
+.cal-mm-col-title {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cal-ink-light);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cal-neutral-light);
+}
+.cal-mm-col-1 { border-right: 1px solid var(--cal-neutral-light); }
+.cal-mm-prod-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  text-decoration: none;
+  border-bottom: 1px solid var(--cal-neutral-light);
+  transition: color .15s;
+  cursor: pointer;
+}
+.cal-mm-prod-link:last-child { border-bottom: none; }
+.cal-mm-prod-link:hover .cal-mm-pl-name { color: var(--cal-teal-dark); }
+.cal-mm-prod-link:hover .cal-mm-pl-arrow { opacity: 1; transform: translateX(2px); }
+.cal-mm-pl-emoji { font-size: 18px; flex-shrink: 0; width: 28px; text-align: center; }
+.cal-mm-pl-info { flex: 1; }
+.cal-mm-pl-name {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  letter-spacing: .3px;
+  line-height: 1;
+  transition: color .15s;
+}
+.cal-mm-pl-sub {
+  font-family: var(--cal-font-body);
+  font-size: 11px;
+  color: var(--cal-ink-light);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.cal-mm-pl-arrow {
+  font-size: 11px;
+  color: var(--cal-teal-dark);
+  opacity: 0;
+  transition: opacity .15s, transform .15s;
+}
+.cal-mm-prod-link.all-products .cal-mm-pl-name { color: var(--cal-teal-dark); }
+.cal-mm-prod-link.all-products:hover .cal-mm-pl-name { color: var(--cal-black); }
+
+.cal-mm-col-2 { border-right: 1px solid var(--cal-neutral-light); }
+.cal-mm-goal-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  text-decoration: none;
+  border-bottom: 1px solid var(--cal-neutral-light);
+  transition: all .15s;
+  cursor: pointer;
+}
+.cal-mm-goal-link:last-child { border-bottom: none; }
+.cal-mm-goal-link:hover .cal-mm-gl-name { color: var(--cal-teal-dark); }
+.cal-mm-goal-link:hover .cal-mm-gl-arrow { opacity: 1; transform: translateX(2px); }
+.cal-mm-gl-icon {
+  width: 24px; height: 24px; border-radius: 2px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; margin-top: 1px;
+}
+.cal-mm-gl-icon.teal { background: rgba(102,204,204,.12); }
+.cal-mm-gl-icon.orange { background: rgba(230,100,67,.1); }
+.cal-mm-gl-icon.yellow { background: rgba(233,173,60,.1); }
+.cal-mm-gl-icon.black { background: rgba(15,18,19,.06); }
+.cal-mm-gl-info { flex: 1; }
+.cal-mm-gl-name {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  letter-spacing: .3px;
+  line-height: 1.1;
+  transition: color .15s;
+}
+.cal-mm-gl-desc {
+  font-family: var(--cal-font-body);
+  font-size: 11px;
+  color: var(--cal-ink-light);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.cal-mm-gl-arrow {
+  font-size: 11px;
+  color: var(--cal-teal-dark);
+  opacity: 0;
+  transition: opacity .15s, transform .15s;
+  margin-top: 2px;
+}
+.cal-mm-goal-link.quiz-link {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--cal-teal-light);
+  border-bottom: none;
+  border-left: 3px solid var(--cal-teal);
+}
+.cal-mm-goal-link.quiz-link:hover { background: rgba(102,204,204,.25); }
+.cal-mm-goal-link.quiz-link .cal-mm-gl-name { color: var(--cal-teal-dark); }
+.cal-mm-goal-link.quiz-link:hover .cal-mm-gl-name { color: var(--cal-black); }
+
+.cal-mm-col-3 {
+  padding: 0;
+  background: var(--cal-black);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.cal-mm-feat-img {
+  flex: 1;
+  min-height: 160px;
+  background: linear-gradient(135deg,#1A2A2A 0%,#0F1213 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  position: relative;
+  overflow: hidden;
+}
+.cal-mm-feat-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%,rgba(102,204,204,.08) 0%,transparent 70%);
+}
+.cal-mm-feat-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: var(--cal-teal);
+  color: var(--cal-black);
+}
+.cal-mm-feat-body { padding: 18px 20px; }
+.cal-mm-feat-eyebrow {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cal-teal);
+  margin-bottom: 5px;
+}
+.cal-mm-feat-name {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 18px;
+  text-transform: uppercase;
+  color: var(--cal-white);
+  letter-spacing: .5px;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.cal-mm-feat-prop {
+  font-family: var(--cal-font-body);
+  font-size: 12px;
+  color: rgba(255,255,255,.82);
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+.cal-mm-feat-cta {
+  display: block;
+  width: 100%;
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 11px 16px;
+  background: var(--cal-teal);
+  color: var(--cal-black);
+  text-decoration: none;
+  text-align: center;
+  transition: background .2s;
+  border: none;
+  cursor: pointer;
+}
+.cal-mm-feat-cta:hover { background: var(--cal-teal-dark); color: var(--cal-white); }
+
+.cal-mm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,18,19,.3);
+  z-index: 290;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s;
+  backdrop-filter: blur(2px);
+}
+.cal-mm-overlay.visible { opacity: 1; pointer-events: all; }
+
+/* ── MOBILE NAV ── */
+.cal-mobile-nav { display: none; }
+.cal-mob-bar {
+  background: var(--cal-white);
+  border-bottom: 2px solid var(--cal-black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 300;
+}
+.cal-mob-brand {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  text-decoration: none;
+}
+.cal-mob-brand em { color: var(--cal-orange); font-style: normal; }
+.cal-mob-right { display: flex; align-items: center; gap: 12px; }
+.cal-mob-cart-btn {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  background: var(--cal-teal);
+  color: var(--cal-black);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.cal-mob-hamburger {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.cal-mob-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--cal-black);
+  transition: all .25s;
+  transform-origin: center;
+}
+.cal-mob-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.cal-mob-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.cal-mob-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.cal-mob-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 300px;
+  background: var(--cal-black);
+  z-index: 500;
+  transform: translateX(100%);
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.cal-mob-drawer.open { transform: translateX(0); }
+.cal-mob-drawer-header {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  flex-shrink: 0;
+}
+.cal-mob-drawer-brand {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 18px;
+  text-transform: uppercase;
+  color: var(--cal-white);
+  letter-spacing: 1px;
+}
+.cal-mob-drawer-brand em { color: var(--cal-teal); font-style: normal; }
+.cal-mob-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255,255,255,.4);
+  font-size: 20px;
+  padding: 4px;
+  transition: color .2s;
+}
+.cal-mob-close:hover { color: var(--cal-white); }
+.cal-mob-section-label {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.3);
+  padding: 20px 20px 10px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.cal-mob-shop-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  text-decoration: none;
+  transition: background .15s;
+  cursor: pointer;
+}
+.cal-mob-shop-link:hover { background: rgba(255,255,255,.04); }
+.cal-mob-shop-link-left { display: flex; align-items: center; gap: 10px; }
+.cal-mob-shop-emoji { font-size: 16px; width: 24px; text-align: center; flex-shrink: 0; }
+.cal-mob-shop-name {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 16px;
+  text-transform: uppercase;
+  color: var(--cal-white);
+  letter-spacing: .5px;
+}
+.cal-mob-shop-link.featured .cal-mob-shop-name { color: var(--cal-teal); }
+.cal-mob-shop-arrow { font-size: 12px; color: rgba(255,255,255,.3); }
+.cal-mob-nav-links { padding: 8px 0; border-top: 1px solid rgba(255,255,255,.06); }
+.cal-mob-nav-link {
+  display: block;
+  padding: 13px 20px;
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  transition: color .15s;
+  cursor: pointer;
+}
+.cal-mob-nav-link:hover { color: var(--cal-white); }
+.cal-mob-nav-link.quiz { color: var(--cal-teal); }
+.cal-mob-cta {
+  padding: 20px;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.cal-mob-cta-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--cal-teal);
+  color: var(--cal-black);
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .2s;
+}
+.cal-mob-cta-btn:hover { background: var(--cal-teal-dark); color: var(--cal-white); }
+.cal-mob-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,18,19,.55);
+  z-index: 490;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+  backdrop-filter: blur(2px);
+}
+.cal-mob-overlay.visible { opacity: 1; pointer-events: all; }
+
+@media (max-width: 767px) {
+  #cal-nav { display: none; }
+  .cal-topbar { font-size: 11px; letter-spacing: 1px; }
+  .cal-mobile-nav { display: block; }
+}
+</style>
+
+<!-- TOPBAR -->
+<div class="cal-topbar">
+  {{ section.settings.topbar_text | default: 'Free Shipping on Orders $25+' }}
+  <span>·</span>
+  {{ section.settings.topbar_text_2 | default: 'Subscribe & Save 10%' }}
+  <span>·</span>
+  {{ section.settings.topbar_text_3 | default: 'Now Available in Stores' }}
+</div>
+
+<!-- DESKTOP NAV -->
+<div class="cal-mm-overlay" id="cal-mm-overlay"></div>
+<nav id="cal-nav" class="cal-section">
+  <a href="{{ routes.root_url }}" class="cal-nav-brand">
+    100<em>Cal</em>Snacks
+  </a>
+
+  <ul class="cal-nav-links">
+    <li class="cal-nav-item" id="cal-shop-item">
+      <button class="cal-nav-link cal-shop-trigger" aria-expanded="false" aria-haspopup="true">
+        Shop <span class="cal-shop-chevron">▾</span>
+      </button>
+
+      <!-- MEGA MENU -->
+      <div class="cal-mega-menu" role="navigation" aria-label="Shop menu">
+        <!-- Col 1: Products -->
+        <div class="cal-mm-col cal-mm-col-1">
+          <div class="cal-mm-col-title">Shop by Product</div>
+          <a href="{{ routes.all_products_collection_url }}" class="cal-mm-prod-link all-products" onclick="calCloseMenu()">
+            <span class="cal-mm-pl-emoji">🛍</span>
+            <div class="cal-mm-pl-info">
+              <div class="cal-mm-pl-name">All Products</div>
+              <div class="cal-mm-pl-sub">Browse the full range</div>
+            </div>
+            <span class="cal-mm-pl-arrow">→</span>
+          </a>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'mega_product' -%}
+              <a href="{{ block.settings.link | default: '#' }}" class="cal-mm-prod-link" onclick="calCloseMenu()">
+                <span class="cal-mm-pl-emoji">{{ block.settings.emoji | default: '🍫' }}</span>
+                <div class="cal-mm-pl-info">
+                  <div class="cal-mm-pl-name">{{ block.settings.name }}</div>
+                  <div class="cal-mm-pl-sub">{{ block.settings.sub }}</div>
+                </div>
+                <span class="cal-mm-pl-arrow">→</span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <!-- Col 2: Goals -->
+        <div class="cal-mm-col cal-mm-col-2">
+          <div class="cal-mm-col-title">Shop by Goal</div>
+          <a href="#" class="cal-mm-goal-link" onclick="calCloseMenu()">
+            <div class="cal-mm-gl-icon teal">⚡</div>
+            <div class="cal-mm-gl-info">
+              <div class="cal-mm-gl-name">Focus &amp; Steady Energy</div>
+              <div class="cal-mm-gl-desc">Ashwagandha + prebiotic fiber</div>
+            </div>
+            <span class="cal-mm-gl-arrow">→</span>
+          </a>
+          <a href="#" class="cal-mm-goal-link" onclick="calCloseMenu()">
+            <div class="cal-mm-gl-icon orange">🧘</div>
+            <div class="cal-mm-gl-info">
+              <div class="cal-mm-gl-name">Stress Cravings</div>
+              <div class="cal-mm-gl-desc">Cortisol support + adaptogens</div>
+            </div>
+            <span class="cal-mm-gl-arrow">→</span>
+          </a>
+          <a href="#" class="cal-mm-goal-link" onclick="calCloseMenu()">
+            <div class="cal-mm-gl-icon yellow">🌿</div>
+            <div class="cal-mm-gl-info">
+              <div class="cal-mm-gl-name">Gut-Friendly Snacking</div>
+              <div class="cal-mm-gl-desc">Prebiotic fiber + no sugar alcohols</div>
+            </div>
+            <span class="cal-mm-gl-arrow">→</span>
+          </a>
+          <a href="#" class="cal-mm-goal-link quiz-link" onclick="calCloseMenu()">
+            <div class="cal-mm-gl-icon black">🧠</div>
+            <div class="cal-mm-gl-info">
+              <div class="cal-mm-gl-name">Take the Snack Quiz</div>
+              <div class="cal-mm-gl-desc">Find your gut-brain match in 2 min</div>
+            </div>
+            <span class="cal-mm-gl-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Col 3: Featured -->
+        <div class="cal-mm-col-3">
+          <div class="cal-mm-feat-img">
+            <div class="cal-mm-feat-badge">★ Best Seller</div>
+            <span>🍫</span>
+          </div>
+          <div class="cal-mm-feat-body">
+            <div class="cal-mm-feat-eyebrow">Most Popular</div>
+            <div class="cal-mm-feat-name">Chocolate Brownie Bar</div>
+            <div class="cal-mm-feat-prop">Gut-brain formulated. 0g added sugar. Every calorie earns its place.</div>
+            <a href="{{ routes.all_products_collection_url }}" class="cal-mm-feat-cta" onclick="calCloseMenu()">Shop Best Seller →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="cal-nav-item"><a href="#" class="cal-nav-link">Gut-Brain 101</a></li>
+    <li class="cal-nav-item"><a href="#" class="cal-nav-link">Ingredients</a></li>
+    <li class="cal-nav-item"><a href="#" class="cal-nav-link">Quiz</a></li>
+    <li class="cal-nav-item"><a href="#" class="cal-nav-link">Snack School</a></li>
+  </ul>
+
+  <div class="cal-nav-ctas">
+    <button class="cal-nav-icon-btn" title="Search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <a href="{{ routes.cart_url }}" class="cal-nav-icon-btn" title="Cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cal-cart-bubble">{{ cart.item_count }}</span>
+    </a>
+    {%- if customer -%}
+      <a href="{{ routes.account_url }}" class="cal-btn-ghost">Account</a>
+    {%- else -%}
+      <a href="{{ routes.account_login_url }}" class="cal-btn-ghost">Log In</a>
+    {%- endif -%}
+    <a href="{{ routes.all_products_collection_url }}" class="cal-btn-primary">Try It First →</a>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="cal-mobile-nav">
+  <div class="cal-mob-overlay" id="cal-mob-overlay"></div>
+  <div class="cal-mob-bar">
+    <a href="{{ routes.root_url }}" class="cal-mob-brand">100<em>Cal</em>Snacks</a>
+    <div class="cal-mob-right">
+      <a href="{{ routes.cart_url }}" class="cal-mob-cart-btn">Cart ({{ cart.item_count }})</a>
+      <button class="cal-mob-hamburger" id="cal-mob-ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="cal-mob-drawer" id="cal-mob-drawer" role="navigation" aria-label="Mobile menu">
+    <div class="cal-mob-drawer-header">
+      <div class="cal-mob-drawer-brand">100<em>Cal</em>Snacks</div>
+      <button class="cal-mob-close" id="cal-mob-close" aria-label="Close menu">✕</button>
+    </div>
+    <div class="cal-mob-section-label">Shop</div>
+    <a href="{{ routes.all_products_collection_url }}" class="cal-mob-shop-link featured" onclick="calCloseMobMenu()">
+      <div class="cal-mob-shop-link-left">
+        <span class="cal-mob-shop-emoji">🛍</span>
+        <span class="cal-mob-shop-name">Shop All</span>
+      </div>
+      <span class="cal-mob-shop-arrow">→</span>
+    </a>
+    <a href="#" class="cal-mob-shop-link" onclick="calCloseMobMenu()">
+      <div class="cal-mob-shop-link-left">
+        <span class="cal-mob-shop-emoji">🍫🥜</span>
+        <span class="cal-mob-shop-name">Bars</span>
+      </div>
+      <span class="cal-mob-shop-arrow">→</span>
+    </a>
+    <a href="#" class="cal-mob-shop-link" onclick="calCloseMobMenu()">
+      <div class="cal-mob-shop-link-left">
+        <span class="cal-mob-shop-emoji">🌶️</span>
+        <span class="cal-mob-shop-name">Puffs</span>
+      </div>
+      <span class="cal-mob-shop-arrow">→</span>
+    </a>
+    <a href="#" class="cal-mob-shop-link" onclick="calCloseMobMenu()">
+      <div class="cal-mob-shop-link-left">
+        <span class="cal-mob-shop-emoji">★</span>
+        <span class="cal-mob-shop-name">Best Sellers</span>
+      </div>
+      <span class="cal-mob-shop-arrow">→</span>
+    </a>
+    <div class="cal-mob-nav-links">
+      <a href="#" class="cal-mob-nav-link" onclick="calCloseMobMenu()">Gut-Brain 101</a>
+      <a href="#" class="cal-mob-nav-link" onclick="calCloseMobMenu()">Ingredients</a>
+      <a href="#" class="cal-mob-nav-link" onclick="calCloseMobMenu()">Our Story</a>
+      <a href="#" class="cal-mob-nav-link" onclick="calCloseMobMenu()">Snack School</a>
+      <a href="#" class="cal-mob-nav-link quiz" onclick="calCloseMobMenu()">🧠 Take the Snack Quiz</a>
+    </div>
+    <div class="cal-mob-cta">
+      <a href="{{ routes.all_products_collection_url }}" class="cal-mob-cta-btn" onclick="calCloseMobMenu()">Shop Now →</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "100Cal Header",
+  "tag": "header",
+  "class": "100cal-header-section",
+  "settings": [
+    { "type": "text", "id": "topbar_text", "label": "Topbar message 1", "default": "Free Shipping on Orders $25+" },
+    { "type": "text", "id": "topbar_text_2", "label": "Topbar message 2", "default": "Subscribe & Save 10%" },
+    { "type": "text", "id": "topbar_text_3", "label": "Topbar message 3", "default": "Now Available in Stores" }
+  ],
+  "blocks": [
+    {
+      "type": "mega_product",
+      "name": "Mega Menu Product",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Product name" },
+        { "type": "text", "id": "sub", "label": "Sub-text" },
+        { "type": "text", "id": "emoji", "label": "Emoji", "default": "🍫" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "mega_product", "settings": { "name": "Chocolate Brownie Bar", "sub": "100 cal · 5g protein · 4g fiber", "emoji": "🍫" } },
+      { "type": "mega_product", "settings": { "name": "Peanut Butter Bar", "sub": "100 cal · 5g protein · amla", "emoji": "🥜" } },
+      { "type": "mega_product", "settings": { "name": "BBQ Protein Puffs", "sub": "100 cal · savory · gut-friendly", "emoji": "🌶️" } }
+    ]
+  }
+}
+{% endschema %}

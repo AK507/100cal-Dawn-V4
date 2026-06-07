@@ -1,0 +1,93 @@
+<style>
+.founder-section {
+  background: var(--cal-white);
+  padding: 56px 80px;
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  border-top: 3px solid var(--cal-teal);
+  border-bottom: 3px solid var(--cal-teal);
+}
+.founder-icon {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  background: var(--cal-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+}
+.founder-label {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cal-teal-dark);
+  margin-bottom: 14px;
+}
+.founder-quote {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 40px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.founder-body {
+  font-family: var(--cal-font-body);
+  font-size: 15px;
+  color: var(--cal-ink-mid);
+  line-height: 1.6;
+  max-width: 720px;
+}
+.founder-byline {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--cal-black);
+  margin-top: 16px;
+}
+.founder-title {
+  font-family: var(--cal-font-body);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--cal-ink-light);
+  margin-top: 5px;
+}
+@media (max-width: 767px) {
+  .founder-section { flex-direction: column; padding: 48px 24px; gap: 32px; }
+  .founder-quote { font-size: 28px; }
+}
+</style>
+
+<div class="founder-section cal-section">
+  <div class="founder-icon">{{ section.settings.icon | default: '💚' }}</div>
+  <div>
+    <div class="founder-label">{{ section.settings.label | default: 'From The Founder' }}</div>
+    <p class="founder-quote">{{ section.settings.quote_headline | default: 'For the gut.<br>From the gut.' }}</p>
+    <p class="founder-body">{{ section.settings.body | default: 'After five surgeries and fifty pounds of stress weight, I couldn\'t find a snack that didn\'t make things worse. So I built one.' }}</p>
+    <div class="founder-byline">{{ section.settings.byline | default: '— Tapasya Bali, Founder & CEO' }}</div>
+    <div class="founder-title">{{ section.settings.byline_sub | default: 'Goldman Sachs 100 Most Intriguing Entrepreneurs' }}</div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "100Cal Founder",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "icon", "label": "Icon emoji", "default": "💚" },
+    { "type": "text", "id": "label", "label": "Label", "default": "From The Founder" },
+    { "type": "text", "id": "quote_headline", "label": "Headline", "default": "For the gut. From the gut." },
+    { "type": "textarea", "id": "body", "label": "Body text" },
+    { "type": "text", "id": "byline", "label": "Byline", "default": "— Tapasya Bali, Founder & CEO" },
+    { "type": "text", "id": "byline_sub", "label": "Byline subtitle", "default": "Goldman Sachs 100 Most Intriguing Entrepreneurs" }
+  ],
+  "presets": [{ "name": "100Cal Founder" }]
+}
+{% endschema %}

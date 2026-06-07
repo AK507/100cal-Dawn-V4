@@ -1,0 +1,122 @@
+<style>
+.testi-section { background: #111010; padding: 100px 80px; }
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 2px;
+  background: rgba(255,255,255,.08);
+  margin-top: 56px;
+}
+.testi-card { background: #1c1c1c; padding: 36px 28px; }
+.t-tag {
+  display: inline-block;
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  margin-bottom: 18px;
+}
+.tag-gut { background: var(--cal-teal); color: var(--cal-black); }
+.tag-wt { background: var(--cal-orange); color: var(--cal-white); }
+.tag-stress { background: var(--cal-yellow); color: var(--cal-black); }
+.t-stars { font-size: 15px; color: var(--cal-yellow); margin-bottom: 14px; letter-spacing: 2px; }
+.t-quote {
+  font-family: var(--cal-font-body);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255,255,255,.8);
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+.t-name {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,.4);
+}
+.testi-btm { text-align: center; margin-top: 60px; }
+.testi-hashtag {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 28px;
+  color: var(--cal-teal);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.testi-sub {
+  font-family: var(--cal-font-body);
+  font-size: 14px;
+  color: rgba(255,255,255,.35);
+  margin-bottom: 28px;
+}
+@media (max-width: 767px) {
+  .testi-section { padding: 60px 20px; }
+  .testi-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<section class="testi-section cal-section">
+  {%- assign eyebrow = section.settings.eyebrow | default: 'Proof. Not Promises.' -%}
+  {%- assign title = section.settings.title | default: 'Real People.<br>Real Results.' -%}
+  {% render '100cal-section-header', eyebrow: eyebrow, title: title, eyebrow_color: 'var(--cal-teal)', title_color: 'var(--cal-white)' %}
+
+  <div class="testi-grid">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'testimonial' -%}
+        <div class="testi-card" {{ block.shopify_attributes }}>
+          <div class="t-tag {{ block.settings.tag_class | default: 'tag-gut' }}">{{ block.settings.tag | default: 'Gut Health' }}</div>
+          <div class="t-stars">★★★★★</div>
+          <div class="t-quote">"{{ block.settings.quote }}"</div>
+          <div class="t-name">— {{ block.settings.name }}</div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="testi-btm">
+    <div class="testi-hashtag">{{ section.settings.hashtag | default: '#100CalPal' }}</div>
+    <p class="testi-sub">{{ section.settings.social_line | default: 'Share your story · Follow @100CalSnacks' }}</p>
+    <a href="{{ section.settings.cta_link | default: '#' }}" class="cal-btn-wht-outline">{{ section.settings.cta_label | default: 'Read All 1,200+ Reviews →' }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal Testimonials",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Proof. Not Promises." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Real People.<br>Real Results." },
+    { "type": "text", "id": "hashtag", "label": "Hashtag", "default": "#100CalPal" },
+    { "type": "text", "id": "social_line", "label": "Social line", "default": "Share your story · Follow @100CalSnacks" },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Read All 1,200+ Reviews →" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Gut Health" },
+        { "type": "select", "id": "tag_class", "label": "Tag color", "options": [{"value":"tag-gut","label":"Teal (Gut)"},{"value":"tag-wt","label":"Orange (Weight)"},{"value":"tag-stress","label":"Yellow (Stress)"}], "default": "tag-gut" },
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "text", "id": "name", "label": "Name & location" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "testimonial", "settings": { "tag": "Gut Health", "tag_class": "tag-gut", "quote": "I've struggled with bloating from every protein bar I've ever tried. These are the first ones that actually made my gut feel better, not worse.", "name": "Sarah M., Los Angeles" } },
+      { "type": "testimonial", "settings": { "tag": "Portion Control", "tag_class": "tag-wt", "quote": "I've been tracking macros for two years and these fit perfectly. 100 clean calories, 10g protein — I don't have to do any math. And they taste like dessert.", "name": "Mike T., Chicago" } },
+      { "type": "testimonial", "settings": { "tag": "Stress Relief", "tag_class": "tag-stress", "quote": "I'm a stress eater. Since I started keeping these at my desk, I reach for them instead of the vending machine AND I feel calmer after. The ashwagandha is real.", "name": "Priya K., New York" } }
+    ]
+  },
+  "presets": [{ "name": "100Cal Testimonials" }]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+{% comment %}
+  Reusable section header: eyebrow + title
+  Variables:
+    eyebrow        — small uppercase label (string)
+    title          — main heading HTML (string, can include <br>)
+    eyebrow_color  — CSS color override for eyebrow (optional)
+    title_color    — CSS color override for title (optional)
+{% endcomment %}
+<div class="cal-section-hdr">
+  {%- if eyebrow != blank -%}
+    <div class="cal-eyebrow"{% if eyebrow_color %} style="color:{{ eyebrow_color }}"{% endif %}>
+      {{ eyebrow }}
+    </div>
+  {%- endif -%}
+  {%- if title != blank -%}
+    <div class="cal-section-title"{% if title_color %} style="color:{{ title_color }}"{% endif %}>
+      {{ title }}
+    </div>
+  {%- endif -%}
+</div>

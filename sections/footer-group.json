@@ -1,0 +1,44 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "100cal-footer": {
+      "type": "100cal-footer",
+      "blocks": {
+        "col-shop": {
+          "type": "column",
+          "settings": {
+            "title": "Shop",
+            "items": "Chocolate Brownie Bar::#|Peanut Butter Bar::#|BBQ Protein Puffs::#|Subscribe & Save::#|Bundles::#"
+          }
+        },
+        "col-learn": {
+          "type": "column",
+          "settings": {
+            "title": "Learn",
+            "items": "Gut Brain Health 101::#|Our Science::#|Ingredient Index::#|GLP-1 Guide::#|Blog::#"
+          }
+        },
+        "col-community": {
+          "type": "column",
+          "settings": {
+            "title": "Community",
+            "items": "#100CalPal::#|Instagram::#|TikTok::#|Affiliate Program::#|Reviews::#"
+          }
+        },
+        "col-support": {
+          "type": "column",
+          "settings": {
+            "title": "Support",
+            "items": "Our Story::#|FAQ::#|Shipping & Returns::#|Find In Store::#|Contact::#"
+          }
+        }
+      },
+      "block_order": ["col-shop", "col-learn", "col-community", "col-support"],
+      "settings": {
+        "bio": "Built from the struggle. Engineered for the journey. 100 clean calories that heal your gut, calm your brain, and prove that doing better doesn't mean settling. Woman-owned. Science-backed."
+      }
+    }
+  },
+  "order": ["100cal-footer"]
+}

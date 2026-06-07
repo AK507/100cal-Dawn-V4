@@ -1,0 +1,305 @@
+{
+  "sections": {
+    "hero": {
+      "type": "100cal-hero",
+      "settings": {
+        "heading_line1": "The",
+        "heading_line2": "Overqualified",
+        "heading_line3": "Snack.",
+        "subheading": "100 clean calories designed to support the gut–brain connection.",
+        "pill_1": "Protein",
+        "pill_2": "Fiber",
+        "pill_3": "Adaptogens",
+        "rating_text": "★ 4.9/5 · 1,200+ Reviews",
+        "cta_label": "Shop Now →",
+        "secondary_cta": "SEE HOW IT WORKS →",
+        "placeholder_emoji": "🍫",
+        "placeholder_name": "Chocolate Brownie"
+      }
+    },
+    "trust-bar": {
+      "type": "100cal-trust-bar",
+      "blocks": {
+        "trust-1": { "type": "item", "settings": { "text": "✓ Clinically Studied Ingredients" } },
+        "trust-2": { "type": "item", "settings": { "text": "✓ Adaptogen & Antioxidant Superfoods" } },
+        "trust-3": { "type": "item", "settings": { "text": "✓ Clean Functional Nutrition" } }
+      },
+      "block_order": ["trust-1", "trust-2", "trust-3"]
+    },
+    "vp-strip": {
+      "type": "100cal-vp-strip",
+      "blocks": {
+        "vp-1": { "type": "item", "settings": { "text": "🧠 Gut-Brain Balance" } },
+        "vp-2": { "type": "item", "settings": { "text": "⚡ Calms Cravings" } },
+        "vp-3": { "type": "item", "settings": { "text": "🔥 Sustained Energy" } },
+        "vp-4": { "type": "item", "settings": { "text": "✅ Just 100 Calories" } }
+      },
+      "block_order": ["vp-1", "vp-2", "vp-3", "vp-4"]
+    },
+    "products": {
+      "type": "100cal-products",
+      "blocks": {
+        "prod-1": { "type": "product_card", "settings": { "name": "Chocolate Brownie", "sub": "Protein Bar", "emoji": "🍫", "bg_gradient": "linear-gradient(135deg,#222,#161616)", "badge": "Best Seller", "badge_class": "badge-bs", "protein": "5g", "fiber": "4g", "net_carbs": "2g", "adaptogen": "250mg", "adaptogen_label": "Ashwagandha", "price": "$18.99", "rating": "(96)" } },
+        "prod-2": { "type": "product_card", "settings": { "name": "Peanut Butter", "sub": "Protein Bar", "emoji": "🥜", "bg_gradient": "linear-gradient(135deg,#2a1a0a,#1a0f00)", "badge": "New", "badge_class": "badge-new", "protein": "6g", "fiber": "4g", "net_carbs": "3g", "adaptogen": "250mg", "adaptogen_label": "Amla Herb", "price": "$19.49", "rating": "New" } },
+        "prod-3": { "type": "product_card", "settings": { "name": "BBQ Protein Puffs", "sub": "Savory Snack", "emoji": "🌽", "bg_gradient": "linear-gradient(135deg,#1a1200,#0f0a00)", "badge": "Keto 2.0", "badge_class": "badge-keto", "protein": "11g", "fiber": "4g", "net_carbs": "2g", "adaptogen": "250mg", "adaptogen_label": "Ashwagandha", "price": "$24.99", "rating": "(58)" } }
+      },
+      "block_order": ["prod-1", "prod-2", "prod-3"],
+      "settings": {
+        "eyebrow": "The Full Lineup",
+        "title": "Shop 100Cal Snacks"
+      }
+    },
+    "label-strip": {
+      "type": "100cal-label-strip",
+      "blocks": {
+        "ls-1": { "type": "item", "settings": { "icon": "🌱", "label": "Non-GMO" } },
+        "ls-2": { "type": "item", "settings": { "icon": "✅", "label": "100% Natural" } },
+        "ls-3": { "type": "item", "settings": { "icon": "🌾", "label": "Gluten-Free" } },
+        "ls-4": { "type": "item", "settings": { "icon": "🚫", "label": "No Added Sugars" } },
+        "ls-5": { "type": "item", "settings": { "icon": "⛔", "label": "No Sugar Alcohols" } },
+        "ls-6": { "type": "item", "settings": { "icon": "🥑", "label": "Clean Keto" } },
+        "ls-7": { "type": "item", "settings": { "icon": "🔥", "label": "Inflammation Reducing" } }
+      },
+      "block_order": ["ls-1", "ls-2", "ls-3", "ls-4", "ls-5", "ls-6", "ls-7"]
+    },
+    "testimonials": {
+      "type": "100cal-testimonials",
+      "blocks": {
+        "t-1": { "type": "testimonial", "settings": { "tag": "Gut Health", "tag_class": "tag-gut", "quote": "I've struggled with bloating from every protein bar I've ever tried. These are the first ones that actually made my gut feel better, not worse.", "name": "Sarah M., Los Angeles" } },
+        "t-2": { "type": "testimonial", "settings": { "tag": "Portion Control", "tag_class": "tag-wt", "quote": "I've been tracking macros for two years and these fit perfectly. 100 clean calories, 10g protein — I don't have to do any math. And they taste like dessert.", "name": "Mike T., Chicago" } },
+        "t-3": { "type": "testimonial", "settings": { "tag": "Stress Relief", "tag_class": "tag-stress", "quote": "I'm a stress eater. Since I started keeping these at my desk, I reach for them instead of the vending machine AND I feel calmer after. The ashwagandha is real.", "name": "Priya K., New York" } }
+      },
+      "block_order": ["t-1", "t-2", "t-3"],
+      "settings": {
+        "eyebrow": "Proof. Not Promises.",
+        "title": "Real People.<br>Real Results.",
+        "hashtag": "#100CalPal",
+        "social_line": "Share your story · Follow @100CalSnacks",
+        "cta_label": "Read All 1,200+ Reviews →"
+      }
+    },
+    "guts": {
+      "type": "100cal-guts",
+      "blocks": {
+        "stat-1": { "type": "stat", "settings": { "number": "1,200+", "label": "5-Star Reviews" } },
+        "stat-2": { "type": "stat", "settings": { "number": "0g", "label": "Sugar Alcohols" } },
+        "stat-3": { "type": "stat", "settings": { "number": "100", "label": "Clean Calories" } },
+        "stat-4": { "type": "stat", "settings": { "number": "1", "label": "Overqualified Formula" } }
+      },
+      "block_order": ["stat-1", "stat-2", "stat-3", "stat-4"],
+      "settings": {
+        "eyebrow": "Your Brain is in Your Belly",
+        "title": "DO YOU HAVE THE GUTS?",
+        "subheading": "Health isn't a straight line. It's messy, frustrating, and it takes guts — the kind that keeps showing up.",
+        "cta1_label": "Find My Snack →",
+        "cta2_label": "Read the Science"
+      }
+    },
+    "founder": {
+      "type": "100cal-founder",
+      "settings": {
+        "icon": "💚",
+        "label": "From The Founder",
+        "quote_headline": "For the gut.<br>From the gut.",
+        "body": "After five surgeries and fifty pounds of stress weight, I couldn't find a snack that didn't make things worse. So I built one.",
+        "byline": "— Tapasya Bali, Founder & CEO",
+        "byline_sub": "Goldman Sachs 100 Most Intriguing Entrepreneurs"
+      }
+    },
+    "video": {
+      "type": "100cal-video",
+      "settings": {
+        "placeholder_text": "Product Video Placeholder",
+        "placeholder_sub": "Replace with MP4 or embedded video URL in theme editor"
+      }
+    },
+    "pib": {
+      "type": "100cal-pib",
+      "blocks": {
+        "pib-1": { "type": "benefit", "settings": { "icon": "⚡", "benefit": "Energy", "result": "→ No Sugar Crash", "problem": "Protein + Adaptogens help deliver steady, crash-free energy instead.", "ingredients": "250mg Ashwagandha KSM-66®,Nut Butters,Pea Protein" } },
+        "pib-2": { "type": "benefit", "settings": { "icon": "🧠", "benefit": "Focus", "result": "→ Clearer thinking", "problem": "When your microbiome is supported, your brain works better too.", "ingredients": "MCT Oil,250mg Amla Berry,Organic Rosemary" } },
+        "pib-3": { "type": "benefit", "settings": { "icon": "🌱", "benefit": "Digestion", "result": "→ Gut-Friendly Snacking", "problem": "Prebiotic fiber feeds the microbiome and supports smoother digestion.", "ingredients": "Chicory,250mg Ashwagandha,0g Sugar Alcohols" } },
+        "pib-4": { "type": "benefit", "settings": { "icon": "🛡️", "benefit": "Cravings", "result": "→ Calm Stress Eating", "problem": "Protein and fiber help steady hunger signals and prevent reactive snacking.", "ingredients": "Low Net Carbs,High Protein,High Fiber" } }
+      },
+      "block_order": ["pib-1", "pib-2", "pib-3", "pib-4"],
+      "settings": {
+        "eyebrow": "No Fillers. No Fluff. No Wasted Calories.",
+        "title": "Every Calorie<br>Earns Its Place",
+        "subtitle": "HOW IT WORKS"
+      }
+    },
+    "icp-gut": {
+      "type": "100cal-icp-gut",
+      "blocks": {
+        "tl-1": { "type": "timeline_step", "settings": { "week": "Week 1–2", "description": "Less stress eating. Cortisol response starts to regulate." } },
+        "tl-2": { "type": "timeline_step", "settings": { "week": "Week 2–3", "description": "Better digestion. Bloating subsides as microbiome shifts." } },
+        "tl-3": { "type": "timeline_step", "settings": { "week": "Week 3–4", "description": "Clearer mood. Gut-brain serotonin pathway improving." } },
+        "tl-4": { "type": "timeline_step", "settings": { "week": "Month 2+", "description": "Gut-brain axis rebalanced. Cravings manageable. Energy consistent." } }
+      },
+      "block_order": ["tl-1", "tl-2", "tl-3", "tl-4"],
+      "settings": {
+        "eyebrow": "For the Gut Health Seeker",
+        "title": "Your Gut &amp;<br>Brain Are in a<br>Toxic Relationship.",
+        "body": "We know what it feels like when your gut is working against you — the bloating, the brain fog, the 3pm crash that makes you question everything. This isn't a willpower problem. It's a biology problem. And we formulated a snack to fight it.",
+        "cta_label": "Take the Gut Brain Health Quiz →",
+        "pills": "Ashwagandha,Chicory Root Fiber,Amla,Prebiotic Fiber",
+        "timeline_title": "Your 30-Day Gut Reset",
+        "callout_text": "The first snack designed to balance the Gut-Brain Axis in 100 Clean Calories",
+        "callout_cta": "Shop Now →"
+      }
+    },
+    "icp-weight": {
+      "type": "100cal-icp-weight",
+      "blocks": {
+        "mac-1": { "type": "macro", "settings": { "number": "100", "unit": "", "label": "Clean Calories", "color_class": "teal" } },
+        "mac-2": { "type": "macro", "settings": { "number": "10", "unit": "g", "label": "Protein", "color_class": "" } },
+        "mac-3": { "type": "macro", "settings": { "number": "5", "unit": "g", "label": "Fiber", "color_class": "orange" } },
+        "mac-4": { "type": "macro", "settings": { "number": "0", "unit": "g", "label": "Added Sugar", "color_class": "" } },
+        "meal-1": { "type": "meal_row", "settings": { "name": "Breakfast — Eggs & Avocado Toast", "calories": "400 cal", "highlight": false } },
+        "meal-2": { "type": "meal_row", "settings": { "name": "Mid-Morning — 100Cal Bar ★", "calories": "100 cal", "highlight": true } },
+        "meal-3": { "type": "meal_row", "settings": { "name": "Lunch — Grilled Chicken Salad", "calories": "450 cal", "highlight": false } },
+        "meal-4": { "type": "meal_row", "settings": { "name": "Afternoon — 100Cal Puffs ★", "calories": "100 cal", "highlight": true } },
+        "meal-5": { "type": "meal_row", "settings": { "name": "Dinner — Salmon & Veggies", "calories": "500 cal", "highlight": false } }
+      },
+      "block_order": ["mac-1", "mac-2", "mac-3", "mac-4", "meal-1", "meal-2", "meal-3", "meal-4", "meal-5"],
+      "settings": {
+        "eyebrow": "For the Goal-Driven Snacker",
+        "title": "100 Calories.<br>10g Protein.<br>Zero Math.",
+        "body": "No more guessing. No more math at 3pm when your willpower is gone. Every 100Cal Snack is exactly what it says — built to fit your plan, not fight it. Progress doesn't need to be complicated.",
+        "cta_label": "Shop Best Sellers →",
+        "meal_plan_title": "Sample 1,400 Cal Day"
+      }
+    },
+    "image-break-1": {
+      "type": "100cal-image-break",
+      "settings": {
+        "bg_style": "gradient-white-teal",
+        "placeholder_text": "Texture Shot — Upload in Theme Editor"
+      }
+    },
+    "gut-brain": {
+      "type": "100cal-gut-brain",
+      "blocks": {
+        "node-1": { "type": "cycle_node", "settings": { "label": "Stress", "sub": "Cortisol spikes" } },
+        "node-2": { "type": "cycle_node", "settings": { "label": "Gut Damage", "sub": "Microbiome disrupted" } },
+        "node-3": { "type": "cycle_node", "settings": { "label": "Mood Drops", "sub": "Serotonin depleted" } },
+        "node-4": { "type": "cycle_node", "settings": { "label": "Cravings", "sub": "Ghrelin surges" } }
+      },
+      "block_order": ["node-1", "node-2", "node-3", "node-4"],
+      "settings": {
+        "eyebrow": "The Science Most Brands Won't Explain",
+        "title": "The Gut-Brain<br>Connection",
+        "right_eyebrow": "Why This Cycle Matters",
+        "right_title": "Your Gut Makes<br>90% of Your<br>Serotonin.",
+        "right_body": "Most people blame themselves when they can't stop stress eating. They shouldn't. When your gut is damaged, your brain chemistry follows — and willpower can't fix biology.",
+        "sol_label": "Our Formula Breaks the Cycle",
+        "sol_ings": "Protein → neurotransmitter support,Prebiotic fiber → microbiome health,Adaptogens → cortisol regulation,100 Clean Calories → Built-in portion control"
+      }
+    },
+    "image-break-2": {
+      "type": "100cal-image-break",
+      "settings": {
+        "bg_style": "gradient-teal-white",
+        "placeholder_text": "Lifestyle Shot — Upload in Theme Editor"
+      }
+    },
+    "transparency": {
+      "type": "100cal-transparency",
+      "blocks": {
+        "in-1": { "type": "ingredient_in", "settings": { "icon": "🌿", "name": "Ashwagandha KSM-66®", "why": "Clinically studied adaptogen that lowers cortisol, reduces stress-driven cravings, and supports focus, while strengthening the gut lining.", "tags": "Gut,Brain,Cravings" } },
+        "in-2": { "type": "ingredient_in", "settings": { "icon": "🌾", "name": "Chicory Root Fiber (Inulin)", "why": "Prebiotic fiber that feeds good gut bacteria, improves digestion, and supports steady blood sugar.", "tags": "Gut,Digestion" } },
+        "in-3": { "type": "ingredient_in", "settings": { "icon": "🫐", "name": "Amla Berry Extract", "why": "Ayurvedic superfruit rich in Vitamin C. Anti-inflammatory, gut-lining protective, antioxidant powerhouse.", "tags": "Gut,Immunity" } },
+        "in-4": { "type": "ingredient_in", "settings": { "icon": "💪", "name": "Proprietary Pea Protein", "why": "Clean, complete plant protein for satiety and muscle support — without the digestive discomfort of whey.", "tags": "Protein,Satiety" } },
+        "in-5": { "type": "ingredient_in", "settings": { "icon": "🔬", "name": "Prebiotic Fiber Blend", "why": "Feeds your microbiome, slows sugar absorption, and keeps you full without a spike-and-crash.", "tags": "Gut,Energy" } },
+        "not-1": { "type": "ingredient_not", "settings": { "name": "Sugar Alcohols", "why": "Maltitol, erythritol, xylitol — they bloat your gut and disrupt your microbiome. Gone." } },
+        "not-2": { "type": "ingredient_not", "settings": { "name": "Artificial Sweeteners", "why": "Sucralose and aspartame alter gut bacteria. Not here." } },
+        "not-3": { "type": "ingredient_not", "settings": { "name": "Added Sugars", "why": "Zero added sugars. Sweetness from whole food sources only." } },
+        "not-4": { "type": "ingredient_not", "settings": { "name": "Preservatives", "why": "No synthetic preservatives. Clean label, full stop." } },
+        "not-5": { "type": "ingredient_not", "settings": { "name": "Gluten", "why": "Certified gluten-free. No cross-contamination risk." } },
+        "not-6": { "type": "ingredient_not", "settings": { "name": "Empty Calories", "why": "Every one of our 100 calories earns its place. No filler, no fluff." } }
+      },
+      "block_order": ["in-1", "in-2", "in-3", "in-4", "in-5", "not-1", "not-2", "not-3", "not-4", "not-5", "not-6"],
+      "settings": {
+        "eyebrow": "Because You Deserve to Know Exactly What You're Eating",
+        "title": "What's In It.<br>What's Not.",
+        "in_title": "What's In It ✓",
+        "not_title": "What's NOT In It ✕"
+      }
+    },
+    "comparison": {
+      "type": "100cal-comparison",
+      "blocks": {
+        "row-1": { "type": "row", "settings": { "winner": true, "name": "100Cal Snack Bar", "sub": "", "calories": "100", "cal_class": "green", "protein": "10g", "protein_class": "green", "fiber": "5g", "fiber_class": "green", "added_sugar": "0g", "sugar_class": "green", "net_carbs": "3g", "carbs_class": "green", "sugar_alcohols": "0g ✓", "sa_class": "green" } },
+        "row-2": { "type": "row", "settings": { "winner": false, "name": "The \"Clean Keto\" Bar", "sub": "You know the one. Everyone's on it.", "calories": "200", "cal_class": "", "protein": "20g", "protein_class": "", "fiber": "14g", "fiber_class": "", "added_sugar": "1g", "sugar_class": "", "net_carbs": "6g", "carbs_class": "", "sugar_alcohols": "8g ✕", "sa_class": "red" } },
+        "row-3": { "type": "row", "settings": { "winner": false, "name": "The \"Natural Nuts & Honey\" Bar", "sub": "Wholesome branding. Less wholesome sugar.", "calories": "200", "cal_class": "", "protein": "6g", "protein_class": "", "fiber": "7g", "fiber_class": "", "added_sugar": "5g ✕", "sugar_class": "red", "net_carbs": "13g", "carbs_class": "", "sugar_alcohols": "0g", "sa_class": "" } },
+        "row-4": { "type": "row", "settings": { "winner": false, "name": "The \"Real Ingredients\" Bar", "sub": "Three egg whites and a date. Also 13g sugar.", "calories": "210", "cal_class": "", "protein": "12g", "protein_class": "", "fiber": "5g", "fiber_class": "", "added_sugar": "13g ✕", "sugar_class": "red", "net_carbs": "23g", "carbs_class": "", "sugar_alcohols": "0g", "sa_class": "" } },
+        "row-5": { "type": "row", "settings": { "winner": false, "name": "The Airport Granola Bar", "sub": "Gate B12. You were desperate. We understand.", "calories": "250", "cal_class": "", "protein": "4g", "protein_class": "", "fiber": "2g", "fiber_class": "", "added_sugar": "12g ✕", "sugar_class": "red", "net_carbs": "30g", "carbs_class": "", "sugar_alcohols": "0g", "sa_class": "" } }
+      },
+      "block_order": ["row-1", "row-2", "row-3", "row-4", "row-5"],
+      "settings": {
+        "eyebrow": "We Checked the Labels So You Don't Have To",
+        "title": "The Honest<br>Comparison",
+        "subtitle": "Most snacks that call themselves \"healthy\" are hiding something. It's usually in the sugar alcohol column.",
+        "callout_icon": "🧮",
+        "callout_title": "The Weight Loss Math",
+        "callout_text": "Swap your daily airport granola bar (250 cal) for a 100Cal Snack → <strong>150 calories saved per day</strong> → <strong>1,050 cal/week</strong> → <strong>~1 lb fat loss per month</strong> from one snack swap alone."
+      }
+    },
+    "stores": {
+      "type": "100cal-stores",
+      "settings": {
+        "eyebrow": "Now Available In Stores",
+        "title": "Find Us Near You",
+        "cta1_label": "Find a Store →",
+        "cta2_label": "Shop Online"
+      }
+    },
+    "faq": {
+      "type": "100cal-faq",
+      "blocks": {
+        "faq-1": { "type": "question", "settings": { "question": "What makes 100CalSnacks different from other protein bars?", "answer": "Most protein bars stop at macros. 100CalSnacks is built around the gut-brain axis — the direct communication highway between your digestive system and your brain. Every bar contains clinically-studied adaptogens like Ashwagandha KSM-66® and prebiotic fiber that work together to reduce cortisol, ease bloating, and calm stress-driven cravings. Exactly 100 clean calories. No sugar alcohols. No compromise." } },
+        "faq-2": { "type": "question", "settings": { "question": "Are 100CalSnacks good for weight loss?", "answer": "Yes — and not just because of the calorie count. At exactly 100 calories with 10g of protein and 5g of fiber per serving, they're designed to satisfy hunger and curb cravings without blowing your budget. Swapping a typical 250-calorie snack for a 100CalSnack saves 150 calories a day — that's roughly 1 lb of fat loss per month from one simple swap." } },
+        "faq-3": { "type": "question", "settings": { "question": "Can I eat these on GLP-1 medications like Ozempic or Wegovy?", "answer": "100CalSnacks are designed with GLP-1 users in mind. When appetite is suppressed, every calorie has to count — which is why we pack 10g of protein, 5g of fiber, and gut-supporting adaptogens into just 100 clean calories. They're gentle on digestion, free of sugar alcohols, and easy to eat even when appetite is low. Always consult your healthcare provider about your specific dietary needs while on GLP-1 medications." } },
+        "faq-4": { "type": "question", "settings": { "question": "What is Ashwagandha KSM-66® and why is it in a snack?", "answer": "KSM-66® is the most clinically studied form of Ashwagandha — a root adaptogen that's been shown in peer-reviewed trials to reduce cortisol levels, improve stress resilience, and support cognitive function. By including a therapeutic dose in every snack, we target the root cause of cravings rather than just masking them with sweetness." } },
+        "faq-5": { "type": "question", "settings": { "question": "Are 100CalSnacks vegan and gluten-free?", "answer": "Yes to both. All 100CalSnacks products are 100% plant-based (vegan), certified gluten-free, non-GMO, and free from artificial sweeteners, sugar alcohols, and unnecessary fillers. They're also compatible with clean keto and inflammation-reducing diets." } },
+        "faq-6": { "type": "question", "settings": { "question": "How does gut health affect stress and cravings?", "answer": "Your gut produces roughly 90% of your body's serotonin — the neurotransmitter most associated with mood, calm, and satiety. When the gut microbiome is disrupted, serotonin production drops, cortisol rises, and cravings intensify. 100CalSnacks are formulated with prebiotic fiber to feed beneficial gut bacteria, adaptogens to lower cortisol, and anti-inflammatory ingredients to break that cycle — one snack at a time." } }
+      },
+      "block_order": ["faq-1", "faq-2", "faq-3", "faq-4", "faq-5", "faq-6"],
+      "settings": {
+        "eyebrow": "Got Questions?",
+        "title": "Frequently Asked"
+      }
+    },
+    "newsletter": {
+      "type": "100cal-newsletter",
+      "settings": {
+        "title": "JOIN THE GUTSY–BRAINY CLUB",
+        "subheading": "Get early access to new launches and 10% off your first order. Trusted by 5,000+ snackers fixing their gut–brain connection.",
+        "placeholder": "Enter your email",
+        "button_label": "SIGN UP"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust-bar",
+    "vp-strip",
+    "products",
+    "label-strip",
+    "testimonials",
+    "guts",
+    "founder",
+    "video",
+    "pib",
+    "icp-gut",
+    "icp-weight",
+    "image-break-1",
+    "gut-brain",
+    "image-break-2",
+    "transparency",
+    "comparison",
+    "stores",
+    "faq",
+    "newsletter"
+  ]
+}

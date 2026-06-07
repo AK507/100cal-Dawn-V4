@@ -1,0 +1,182 @@
+<style>
+.icp-wt-section {
+  background: var(--cal-orange);
+  padding: 100px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.macro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(0,0,0,.2);
+  border: 2px solid rgba(0,0,0,.2);
+  margin-bottom: 28px;
+}
+.macro-cell { background: var(--cal-white); padding: 26px 22px; text-align: center; }
+.macro-num {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 48px;
+  color: var(--cal-black);
+  line-height: 1;
+}
+.macro-num span { font-size: 28px; }
+.macro-num.teal { color: var(--cal-teal-dark); }
+.macro-num.orange { color: var(--cal-orange); }
+.macro-lbl {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cal-ink-light);
+  margin-top: 4px;
+}
+.meal-planner { background: var(--cal-black); padding: 22px; }
+.mp-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cal-orange);
+  margin-bottom: 14px;
+}
+.meal-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  font-family: var(--cal-font-body);
+  font-size: 13px;
+  color: rgba(255,255,255,.55);
+}
+.meal-row:last-child { border-bottom: none; }
+.meal-row.hl { color: var(--cal-white); }
+.meal-row.hl .m-name {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cal-orange);
+}
+.meal-row.hl .m-cal { color: var(--cal-orange); font-weight: 700; }
+.m-cal { color: rgba(255,255,255,.3); }
+
+.icp-wt-right .icp-eyebrow {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  margin-bottom: 14px;
+}
+.icp-wt-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 60px;
+  text-transform: uppercase;
+  line-height: .9;
+  color: var(--cal-white);
+  margin-bottom: 22px;
+}
+.icp-wt-sub {
+  font-family: var(--cal-font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.8);
+  margin-bottom: 36px;
+}
+@media (max-width: 767px) {
+  .icp-wt-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 48px; }
+  .icp-wt-title { font-size: 40px; }
+}
+</style>
+
+<section class="icp-wt-section cal-section" id="weight-loss">
+  <div>
+    <div class="macro-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'macro' -%}
+          <div class="macro-cell" {{ block.shopify_attributes }}>
+            <div class="macro-num {{ block.settings.color_class }}">{{ block.settings.number }}<span>{{ block.settings.unit }}</span></div>
+            <div class="macro-lbl">{{ block.settings.label }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="meal-planner">
+      <div class="mp-title">{{ section.settings.meal_plan_title | default: 'Sample 1,400 Cal Day' }}</div>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'meal_row' -%}
+          <div class="meal-row {% if block.settings.highlight %}hl{% endif %}" {{ block.shopify_attributes }}>
+            <span class="m-name">{{ block.settings.name }}</span>
+            <span class="m-cal">{{ block.settings.calories }}</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="icp-wt-right">
+    <div class="icp-eyebrow">{{ section.settings.eyebrow | default: 'For the Goal-Driven Snacker' }}</div>
+    <h2 class="icp-wt-title">{{ section.settings.title | default: '100 Calories.<br>10g Protein.<br>Zero Math.' }}</h2>
+    <p class="icp-wt-sub">{{ section.settings.body | default: "No more guessing. No more math at 3pm when your willpower is gone. Every 100Cal Snack is exactly what it says — built to fit your plan, not fight it." }}</p>
+    <a href="{{ section.settings.cta_link | default: '#' }}" class="cal-btn-wht-outline">{{ section.settings.cta_label | default: 'Shop Best Sellers →' }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal ICP Weight",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "For the Goal-Driven Snacker" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "body", "label": "Body text" },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Shop Best Sellers →" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" },
+    { "type": "text", "id": "meal_plan_title", "label": "Meal plan title", "default": "Sample 1,400 Cal Day" }
+  ],
+  "blocks": [
+    {
+      "type": "macro",
+      "name": "Macro Stat",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "100" },
+        { "type": "text", "id": "unit", "label": "Unit (g, mg, etc.)" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Clean Calories" },
+        { "type": "select", "id": "color_class", "label": "Number color", "options": [{"value":"","label":"Black"},{"value":"teal","label":"Teal"},{"value":"orange","label":"Orange"}], "default": "teal" }
+      ]
+    },
+    {
+      "type": "meal_row",
+      "name": "Meal Row",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Meal name" },
+        { "type": "text", "id": "calories", "label": "Calories" },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight (100Cal product row)", "default": false }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "macro", "settings": { "number": "100", "unit": "", "label": "Clean Calories", "color_class": "teal" } },
+      { "type": "macro", "settings": { "number": "10", "unit": "g", "label": "Protein", "color_class": "" } },
+      { "type": "macro", "settings": { "number": "5", "unit": "g", "label": "Fiber", "color_class": "orange" } },
+      { "type": "macro", "settings": { "number": "0", "unit": "g", "label": "Added Sugar", "color_class": "" } },
+      { "type": "meal_row", "settings": { "name": "Breakfast — Eggs & Avocado Toast", "calories": "400 cal", "highlight": false } },
+      { "type": "meal_row", "settings": { "name": "Mid-Morning — 100Cal Bar ★", "calories": "100 cal", "highlight": true } },
+      { "type": "meal_row", "settings": { "name": "Lunch — Grilled Chicken Salad", "calories": "450 cal", "highlight": false } },
+      { "type": "meal_row", "settings": { "name": "Afternoon — 100Cal Puffs ★", "calories": "100 cal", "highlight": true } },
+      { "type": "meal_row", "settings": { "name": "Dinner — Salmon & Veggies", "calories": "500 cal", "highlight": false } }
+    ]
+  },
+  "presets": [{ "name": "100Cal ICP Weight" }]
+}
+{% endschema %}

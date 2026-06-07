@@ -1,0 +1,42 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "100cal-header": {
+      "type": "100cal-header",
+      "blocks": {
+        "mega-product-1": {
+          "type": "mega_product",
+          "settings": {
+            "name": "Chocolate Brownie Bar",
+            "sub": "100 cal · 5g protein · 4g fiber",
+            "emoji": "🍫"
+          }
+        },
+        "mega-product-2": {
+          "type": "mega_product",
+          "settings": {
+            "name": "Peanut Butter Bar",
+            "sub": "100 cal · 5g protein · amla",
+            "emoji": "🥜"
+          }
+        },
+        "mega-product-3": {
+          "type": "mega_product",
+          "settings": {
+            "name": "BBQ Protein Puffs",
+            "sub": "100 cal · savory · gut-friendly",
+            "emoji": "🌶️"
+          }
+        }
+      },
+      "block_order": ["mega-product-1", "mega-product-2", "mega-product-3"],
+      "settings": {
+        "topbar_text": "Free Shipping on Orders $25+",
+        "topbar_text_2": "Subscribe & Save 10%",
+        "topbar_text_3": "Now Available in Stores"
+      }
+    }
+  },
+  "order": ["100cal-header"]
+}

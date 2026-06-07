@@ -1,0 +1,146 @@
+/* ==========================================================
+   100CAL SNACKS — BASE CSS
+   Design tokens + shared utilities used across all sections.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=Barlow:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --cal-black: #0F1213;
+  --cal-white: #FFFFFF;
+  --cal-teal: #66CCCC;
+  --cal-teal-light: #C2EBEB;
+  --cal-teal-dark: #3A9999;
+  --cal-orange: #E66443;
+  --cal-yellow: #E9AD3C;
+  --cal-red: #D50000;
+  --cal-neutral-warm: #E8D7C3;
+  --cal-neutral-mid: #DDD8CC;
+  --cal-neutral-light: #EAE9E5;
+  --cal-ink-mid: #444;
+  --cal-ink-light: #888;
+  --cal-font-head: 'Barlow Condensed', sans-serif;
+  --cal-font-body: 'Barlow', sans-serif;
+}
+
+/* ── Reset (scoped to our sections) ── */
+.cal-section *,
+.cal-section *::before,
+.cal-section *::after {
+  box-sizing: border-box;
+}
+
+/* ── Buttons ── */
+.cal-btn-primary {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  background: var(--cal-teal);
+  color: var(--cal-black);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all .2s;
+}
+.cal-btn-primary:hover { background: var(--cal-teal-dark); color: var(--cal-white); }
+
+.cal-btn-black {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  background: var(--cal-black);
+  color: var(--cal-white);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all .2s;
+}
+.cal-btn-black:hover { background: var(--cal-teal); color: var(--cal-black); }
+
+.cal-btn-ghost {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border: 2px solid var(--cal-black);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--cal-black);
+  display: inline-block;
+  transition: all .2s;
+}
+.cal-btn-ghost:hover { background: var(--cal-black); color: var(--cal-white); }
+
+.cal-btn-ghost-dark {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  border: 2px solid var(--cal-black);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--cal-black);
+  display: inline-block;
+  transition: all .2s;
+}
+.cal-btn-ghost-dark:hover { background: var(--cal-black); color: var(--cal-white); }
+
+.cal-btn-wht-outline {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  background: transparent;
+  color: var(--cal-white);
+  border: 2px solid var(--cal-white);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all .2s;
+}
+.cal-btn-wht-outline:hover { background: var(--cal-white); color: var(--cal-black); }
+
+/* ── Section header ── */
+.cal-section-hdr {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.cal-eyebrow {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--cal-teal-dark);
+  margin-bottom: 14px;
+}
+.cal-section-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 64px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  line-height: .92;
+}
+
+/* ── Responsive helpers ── */
+@media (max-width: 767px) {
+  .cal-section-title { font-size: 42px; }
+}

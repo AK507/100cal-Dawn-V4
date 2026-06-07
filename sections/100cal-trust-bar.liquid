@@ -1,0 +1,57 @@
+<style>
+.trust-bar-section {
+  background: #3d9999;
+  padding: 14px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trust-bar-items { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; }
+.trust-bar-item {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cal-white);
+  padding: 6px 28px;
+  border-right: 2px solid rgba(255,255,255,.2);
+  white-space: nowrap;
+}
+.trust-bar-item:last-child { border-right: none; }
+@media (max-width: 767px) {
+  .trust-bar-item { font-size: 11px; padding: 6px 14px; }
+}
+</style>
+
+<div class="trust-bar-section cal-section">
+  <div class="trust-bar-items">
+    {%- for block in section.blocks -%}
+      <div class="trust-bar-item" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "100Cal Trust Bar",
+  "tag": "div",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "item", "settings": { "text": "✓ Clinically Studied Ingredients" } },
+      { "type": "item", "settings": { "text": "✓ Adaptogen & Antioxidant Superfoods" } },
+      { "type": "item", "settings": { "text": "✓ Clean Functional Nutrition" } }
+    ]
+  },
+  "presets": [{ "name": "100Cal Trust Bar" }]
+}
+{% endschema %}

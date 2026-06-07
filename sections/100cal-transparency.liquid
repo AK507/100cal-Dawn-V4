@@ -1,0 +1,178 @@
+<style>
+.trans-section { background: var(--cal-white); padding: 100px 80px; }
+.trans-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--cal-black);
+  border: 2px solid var(--cal-black);
+  margin-top: 56px;
+}
+.trans-card { background: var(--cal-white); padding: 48px; }
+.trans-card-dark { background: var(--cal-black); padding: 48px; }
+.trans-card-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 30px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  margin-bottom: 28px;
+}
+.trans-card-dark .trans-card-title { color: var(--cal-white); }
+.ing-item { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--cal-neutral-light); align-items: flex-start; }
+.ing-item:last-child { border-bottom: none; }
+.ing-badge {
+  min-width: 44px; height: 44px;
+  background: var(--cal-teal-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.ing-name {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+}
+.ing-why {
+  font-family: var(--cal-font-body);
+  font-size: 13px;
+  color: var(--cal-ink-mid);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+.ing-tags { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+.i-tag {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  background: var(--cal-teal-light);
+  color: var(--cal-teal-dark);
+}
+.not-in-list { list-style: none; padding: 0; margin: 0; }
+.ni-item { display: flex; align-items: flex-start; gap: 14px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.ni-item:last-child { border-bottom: none; }
+.ni-x {
+  width: 30px; height: 30px;
+  background: var(--cal-red);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--cal-white);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.ni-name {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--cal-white);
+}
+.ni-why { font-family: var(--cal-font-body); font-size: 12px; color: rgba(255,255,255,.35); margin-top: 3px; }
+@media (max-width: 767px) {
+  .trans-section { padding: 60px 20px; }
+  .trans-grid { grid-template-columns: 1fr; }
+  .trans-card, .trans-card-dark { padding: 32px 24px; }
+}
+</style>
+
+<section class="trans-section cal-section">
+  {%- assign eyebrow = section.settings.eyebrow | default: "Because You Deserve to Know Exactly What You're Eating" -%}
+  {%- assign title = section.settings.title | default: "What's In It.<br>What's Not." -%}
+  {% render '100cal-section-header', eyebrow: eyebrow, title: title %}
+
+  <div class="trans-grid">
+    <div class="trans-card">
+      <div class="trans-card-title">{{ section.settings.in_title | default: "What's In It ✓" }}</div>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ingredient_in' -%}
+          <div class="ing-item" {{ block.shopify_attributes }}>
+            <div class="ing-badge">{{ block.settings.icon }}</div>
+            <div>
+              <div class="ing-name">{{ block.settings.name }}</div>
+              <div class="ing-why">{{ block.settings.why }}</div>
+              <div class="ing-tags">
+                {%- assign tags = block.settings.tags | split: ',' -%}
+                {%- for tag in tags -%}
+                  <span class="i-tag">{{ tag | strip }}</span>
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="trans-card-dark">
+      <div class="trans-card-title">{{ section.settings.not_title | default: "What's NOT In It ✕" }}</div>
+      <ul class="not-in-list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'ingredient_not' -%}
+            <li class="ni-item" {{ block.shopify_attributes }}>
+              <div class="ni-x">✕</div>
+              <div>
+                <div class="ni-name">{{ block.settings.name }}</div>
+                <div class="ni-why">{{ block.settings.why }}</div>
+              </div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal Transparency",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "in_title", "label": "\"In\" column title", "default": "What's In It ✓" },
+    { "type": "text", "id": "not_title", "label": "\"Not in\" column title", "default": "What's NOT In It ✕" }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient_in",
+      "name": "Ingredient (In)",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Emoji icon", "default": "🌿" },
+        { "type": "text", "id": "name", "label": "Ingredient name" },
+        { "type": "textarea", "id": "why", "label": "Why it's in there" },
+        { "type": "text", "id": "tags", "label": "Tags (comma-separated)", "default": "Gut,Brain" }
+      ]
+    },
+    {
+      "type": "ingredient_not",
+      "name": "Ingredient (Not In)",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Ingredient name" },
+        { "type": "textarea", "id": "why", "label": "Why it's excluded" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "ingredient_in", "settings": { "icon": "🌿", "name": "Ashwagandha KSM-66®", "why": "Clinically studied adaptogen that lowers cortisol, reduces stress-driven cravings, and supports focus, while strengthening the gut lining.", "tags": "Gut,Brain,Cravings" } },
+      { "type": "ingredient_in", "settings": { "icon": "🌾", "name": "Chicory Root Fiber (Inulin)", "why": "Prebiotic fiber that feeds good gut bacteria, improves digestion, and supports steady blood sugar.", "tags": "Gut,Digestion" } },
+      { "type": "ingredient_in", "settings": { "icon": "🫐", "name": "Amla Berry Extract", "why": "Ayurvedic superfruit rich in Vitamin C. Anti-inflammatory, gut-lining protective, antioxidant powerhouse.", "tags": "Gut,Immunity" } },
+      { "type": "ingredient_in", "settings": { "icon": "💪", "name": "Proprietary Pea Protein", "why": "Clean, complete plant protein for satiety and muscle support — without the digestive discomfort of whey.", "tags": "Protein,Satiety" } },
+      { "type": "ingredient_in", "settings": { "icon": "🔬", "name": "Prebiotic Fiber Blend", "why": "Feeds your microbiome, slows sugar absorption, and keeps you full without a spike-and-crash.", "tags": "Gut,Energy" } },
+      { "type": "ingredient_not", "settings": { "name": "Sugar Alcohols", "why": "Maltitol, erythritol, xylitol — they bloat your gut and disrupt your microbiome. Gone." } },
+      { "type": "ingredient_not", "settings": { "name": "Artificial Sweeteners", "why": "Sucralose and aspartame alter gut bacteria. Not here." } },
+      { "type": "ingredient_not", "settings": { "name": "Added Sugars", "why": "Zero added sugars. Sweetness from whole food sources only." } },
+      { "type": "ingredient_not", "settings": { "name": "Preservatives", "why": "No synthetic preservatives. Clean label, full stop." } },
+      { "type": "ingredient_not", "settings": { "name": "Gluten", "why": "Certified gluten-free. No cross-contamination risk." } },
+      { "type": "ingredient_not", "settings": { "name": "Empty Calories", "why": "Every one of our 100 calories earns its place. No filler, no fluff." } }
+    ]
+  },
+  "presets": [{ "name": "100Cal Transparency" }]
+}
+{% endschema %}

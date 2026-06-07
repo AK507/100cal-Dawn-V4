@@ -1,0 +1,157 @@
+<style>
+.footer-section {
+  background: var(--cal-black);
+  padding: 80px;
+  border-top: 4px solid var(--cal-teal);
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+.footer-bio {
+  font-family: var(--cal-font-body);
+  font-size: 13px;
+  color: rgba(255,255,255,.35);
+  line-height: 1.7;
+  margin-top: 14px;
+}
+.footer-brand-name {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cal-white);
+}
+.footer-brand-name em { color: var(--cal-teal); font-style: normal; }
+.footer-founder-link {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cal-teal);
+  text-decoration: none;
+  margin-top: 12px;
+  display: inline-block;
+}
+.footer-founder-link:hover { color: var(--cal-white); }
+.footer-col-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cal-teal);
+  margin-bottom: 18px;
+}
+.footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 11px; }
+.footer-links a {
+  font-family: var(--cal-font-body);
+  font-size: 13px;
+  color: rgba(255,255,255,.45);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--cal-white); }
+.footer-btm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-copy { font-family: var(--cal-font-body); font-size: 12px; color: rgba(255,255,255,.25); letter-spacing: 1px; }
+.woman-badge {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.4);
+}
+@media (max-width: 767px) {
+  .footer-section { padding: 60px 24px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-btm { flex-direction: column; align-items: flex-start; }
+}
+</style>
+
+<footer class="footer-section cal-section">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">100<em>Cal</em>Snacks</div>
+      <p class="footer-bio">{{ section.settings.bio | default: 'Built from the struggle. Engineered for the journey. 100 clean calories that heal your gut, calm your brain, and prove that doing better doesn\'t mean settling. Woman-owned. Science-backed.' }}</p>
+      <a href="{{ section.settings.founder_link | default: '#' }}" class="footer-founder-link">{{ section.settings.founder_link_text | default: 'This is our founder\'s story →' }}</a>
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'column' -%}
+        <div {{ block.shopify_attributes }}>
+          <div class="footer-col-title">{{ block.settings.title }}</div>
+          <ul class="footer-links">
+            {%- assign links = linklists[block.settings.linklist] -%}
+            {%- if links != blank -%}
+              {%- for link in links.links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign items = block.settings.items | split: '|' -%}
+              {%- for item in items -%}
+                {%- assign parts = item | split: '::' -%}
+                <li><a href="{{ parts[1] | default: '#' }}">{{ parts[0] | strip }}</a></li>
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="footer-btm">
+    <div class="footer-copy">© {{ 'now' | date: '%Y' }} {{ shop.name }} · All Rights Reserved</div>
+    <div class="woman-badge">♀ Woman-Owned Business</div>
+    <div class="footer-copy">
+      {%- if shop.privacy_policy != blank %}<a href="{{ shop.privacy_policy.url }}" style="color:inherit;text-decoration:none">Privacy</a> · {%- endif -%}
+      {%- if shop.terms_of_service != blank %}<a href="{{ shop.terms_of_service.url }}" style="color:inherit;text-decoration:none">Terms</a> · {%- endif -%}
+      Accessibility
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "100Cal Footer",
+  "tag": "div",
+  "settings": [
+    { "type": "textarea", "id": "bio", "label": "Brand bio" },
+    { "type": "text", "id": "founder_link_text", "label": "Founder link text", "default": "This is our founder's story →" },
+    { "type": "url", "id": "founder_link", "label": "Founder link" }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Footer Column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Column title" },
+        { "type": "link_list", "id": "linklist", "label": "Navigation menu (optional)" },
+        { "type": "textarea", "id": "items", "label": "Manual links — one per line as: Label::URL", "info": "Used when no menu is selected. Format: Label::URL, pipe-separated" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "column", "settings": { "title": "Shop", "items": "Chocolate Brownie Bar::#|Peanut Butter Bar::#|BBQ Protein Puffs::#|Subscribe & Save::#|Bundles::#" } },
+      { "type": "column", "settings": { "title": "Learn", "items": "Gut Brain Health 101::#|Our Science::#|Ingredient Index::#|GLP-1 Guide::#|Blog::#" } },
+      { "type": "column", "settings": { "title": "Community", "items": "#100CalPal::#|Instagram::#|TikTok::#|Affiliate Program::#|Reviews::#" } },
+      { "type": "column", "settings": { "title": "Support", "items": "Our Story::#|FAQ::#|Shipping & Returns::#|Find In Store::#|Contact::#" } }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,71 @@
+<style>
+.stores-section {
+  background: var(--cal-teal);
+  padding: 60px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+.stores-eyebrow {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--cal-teal-dark);
+  margin-bottom: 8px;
+}
+.stores-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 48px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  line-height: 1;
+}
+.stores-sub {
+  font-family: var(--cal-font-body);
+  font-size: 17px;
+  font-weight: 500;
+  color: rgba(0,0,0,.55);
+  margin-top: 8px;
+}
+.stores-btns { display: flex; gap: 14px; align-items: center; flex-shrink: 0; }
+@media (max-width: 767px) {
+  .stores-section { flex-direction: column; padding: 48px 24px; text-align: center; }
+  .stores-title { font-size: 36px; }
+  .stores-btns { flex-wrap: wrap; justify-content: center; }
+}
+</style>
+
+<section class="stores-section cal-section">
+  <div>
+    <div class="stores-eyebrow">{{ section.settings.eyebrow | default: 'Now Available In Stores' }}</div>
+    <div class="stores-title">{{ section.settings.title | default: 'Find Us Near You' }}</div>
+    {%- if section.settings.sub != blank -%}
+      <div class="stores-sub">{{ section.settings.sub }}</div>
+    {%- endif -%}
+  </div>
+  <div class="stores-btns">
+    <a href="{{ section.settings.cta1_link | default: '#' }}" class="cal-btn-black">{{ section.settings.cta1_label | default: 'Find a Store →' }}</a>
+    <a href="{{ section.settings.cta2_link | default: routes.all_products_collection_url }}" class="cal-btn-ghost-dark">{{ section.settings.cta2_label | default: 'Shop Online' }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal Stores",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Now Available In Stores" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Find Us Near You" },
+    { "type": "text", "id": "sub", "label": "Sub-text" },
+    { "type": "text", "id": "cta1_label", "label": "CTA 1 label", "default": "Find a Store →" },
+    { "type": "url", "id": "cta1_link", "label": "CTA 1 link" },
+    { "type": "text", "id": "cta2_label", "label": "CTA 2 label", "default": "Shop Online" },
+    { "type": "url", "id": "cta2_link", "label": "CTA 2 link" }
+  ],
+  "presets": [{ "name": "100Cal Stores" }]
+}
+{% endschema %}

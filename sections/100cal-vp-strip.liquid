@@ -1,0 +1,64 @@
+<style>
+.vp-strip-section {
+  background: var(--cal-neutral-light);
+  border-bottom: 2px solid var(--cal-black);
+  padding: 16px 48px;
+  overflow: hidden;
+}
+.vp-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: nowrap;
+}
+.vp-strip-item {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cal-ink-mid);
+  padding: 0 28px;
+  border-right: 1px solid rgba(0,0,0,.15);
+  white-space: nowrap;
+}
+.vp-strip-item:last-child { border-right: none; }
+@media (max-width: 767px) {
+  .vp-strip-inner { flex-wrap: wrap; gap: 4px; }
+  .vp-strip-item { font-size: 11px; padding: 4px 14px; border-right: none; }
+}
+</style>
+
+<div class="vp-strip-section cal-section">
+  <div class="vp-strip-inner">
+    {%- for block in section.blocks -%}
+      <div class="vp-strip-item" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "100Cal VP Strip",
+  "tag": "div",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "VP Item",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "item", "settings": { "text": "🧠 Gut-Brain Balance" } },
+      { "type": "item", "settings": { "text": "⚡ Calms Cravings" } },
+      { "type": "item", "settings": { "text": "🔥 Sustained Energy" } },
+      { "type": "item", "settings": { "text": "✅ Just 100 Calories" } }
+    ]
+  },
+  "presets": [{ "name": "100Cal VP Strip" }]
+}
+{% endschema %}

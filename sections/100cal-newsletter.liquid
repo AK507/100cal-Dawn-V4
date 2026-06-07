@@ -1,0 +1,93 @@
+<style>
+.newsletter-section {
+  background: #66cccc;
+  padding: 120px 20px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+.newsletter-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.newsletter-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 48px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--cal-black);
+}
+.newsletter-sub {
+  font-family: var(--cal-font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(0,0,0,0.65);
+  margin-bottom: 36px;
+}
+.newsletter-form {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.newsletter-form input {
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 6px;
+  min-width: 260px;
+  font-family: var(--cal-font-body);
+}
+.newsletter-form button {
+  padding: 14px 22px;
+  background: var(--cal-black);
+  border: none;
+  color: var(--cal-white);
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background .2s;
+}
+.newsletter-form button:hover { background: var(--cal-teal-dark); }
+@media (max-width: 767px) {
+  .newsletter-section { padding: 80px 20px; }
+  .newsletter-title { font-size: 32px; }
+  .newsletter-form input { min-width: 100%; }
+  .newsletter-form button { width: 100%; }
+}
+</style>
+
+<section class="newsletter-section cal-section">
+  <div class="newsletter-inner">
+    <h2 class="newsletter-title">{{ section.settings.title | default: 'JOIN THE GUTSY–BRAINY CLUB' }}</h2>
+    <p class="newsletter-sub">{{ section.settings.subheading | default: 'Get early access to new launches and 10% off your first order. Trusted by 5,000+ snackers fixing their gut–brain connection.' }}</p>
+
+    {%- form 'customer', id: 'cal-newsletter-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="newsletter-form">
+        <input
+          type="email"
+          name="contact[email]"
+          placeholder="{{ section.settings.placeholder | default: 'Enter your email' }}"
+          required
+          autocomplete="email"
+        >
+        <button type="submit">{{ section.settings.button_label | default: 'SIGN UP' }}</button>
+      </div>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal Newsletter",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "JOIN THE GUTSY–BRAINY CLUB" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" },
+    { "type": "text", "id": "placeholder", "label": "Input placeholder", "default": "Enter your email" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "SIGN UP" }
+  ],
+  "presets": [{ "name": "100Cal Newsletter" }]
+}
+{% endschema %}

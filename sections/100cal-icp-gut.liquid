@@ -1,0 +1,173 @@
+<style>
+.icp-gut-section {
+  background: var(--cal-teal);
+  padding: 100px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.icp-eyebrow {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--cal-teal-dark);
+  margin-bottom: 14px;
+}
+.icp-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 60px;
+  text-transform: uppercase;
+  line-height: .9;
+  color: var(--cal-black);
+  margin-bottom: 22px;
+}
+.icp-sub {
+  font-family: var(--cal-font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(0,0,0,.65);
+  margin-bottom: 36px;
+}
+.ing-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.ing-pill {
+  font-family: var(--cal-font-head);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid var(--cal-teal-dark);
+  color: var(--cal-teal-dark);
+}
+.timeline-card {
+  background: rgba(0,0,0,.08);
+  border: 1px solid rgba(0,0,0,.2);
+  padding: 32px;
+}
+.tl-title {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  margin-bottom: 22px;
+}
+.tl-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(0,0,0,.15);
+}
+.tl-step:last-child { border-bottom: none; }
+.tl-week {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cal-teal-dark);
+  min-width: 76px;
+  padding-top: 2px;
+}
+.tl-desc {
+  font-family: var(--cal-font-body);
+  font-size: 14px;
+  color: rgba(0,0,0,.7);
+  line-height: 1.5;
+}
+.icp-bottom-callout {
+  margin-top: 28px;
+  text-align: center;
+}
+.icp-bottom-callout p {
+  font-family: var(--cal-font-head);
+  font-weight: 900;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--cal-black);
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+@media (max-width: 767px) {
+  .icp-gut-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 48px; }
+  .icp-title { font-size: 40px; }
+}
+</style>
+
+<section class="icp-gut-section cal-section" id="gut-health">
+  <div>
+    <div class="icp-eyebrow">{{ section.settings.eyebrow | default: 'For the Gut Health Seeker' }}</div>
+    <h2 class="icp-title">{{ section.settings.title | default: 'Your Gut &amp;<br>Brain Are in a<br>Toxic Relationship.' }}</h2>
+    <p class="icp-sub">{{ section.settings.body | default: "We know what it feels like when your gut is working against you — the bloating, the brain fog, the 3pm crash that makes you question everything. This isn't a willpower problem. It's a biology problem. And we formulated a snack to fight it." }}</p>
+    <a href="{{ section.settings.cta_link | default: '#' }}" class="cal-btn-black">{{ section.settings.cta_label | default: 'Take the Gut Brain Health Quiz →' }}</a>
+    <div class="ing-pills">
+      {%- assign pills = section.settings.pills | default: 'Ashwagandha,Chicory Root Fiber,Amla,Prebiotic Fiber' | split: ',' -%}
+      {%- for pill in pills -%}
+        <span class="ing-pill">{{ pill | strip }}</span>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div>
+    <div class="timeline-card">
+      <div class="tl-title">{{ section.settings.timeline_title | default: 'Your 30-Day Gut Reset' }}</div>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'timeline_step' -%}
+          <div class="tl-step" {{ block.shopify_attributes }}>
+            <div class="tl-week">{{ block.settings.week }}</div>
+            <div class="tl-desc">{{ block.settings.description }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="icp-bottom-callout">
+      <p>{{ section.settings.callout_text | default: 'The first snack designed to balance the Gut-Brain Axis in 100 Clean Calories' }}</p>
+      <a href="{{ section.settings.callout_link | default: '#' }}" class="cal-btn-black">{{ section.settings.callout_cta | default: 'Shop Now →' }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "100Cal ICP Gut",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "For the Gut Health Seeker" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "body", "label": "Body text" },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Take the Gut Brain Health Quiz →" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" },
+    { "type": "text", "id": "pills", "label": "Ingredient pills (comma-separated)", "default": "Ashwagandha,Chicory Root Fiber,Amla,Prebiotic Fiber" },
+    { "type": "text", "id": "timeline_title", "label": "Timeline title", "default": "Your 30-Day Gut Reset" },
+    { "type": "text", "id": "callout_text", "label": "Bottom callout text" },
+    { "type": "text", "id": "callout_cta", "label": "Bottom callout CTA", "default": "Shop Now →" },
+    { "type": "url", "id": "callout_link", "label": "Bottom callout link" }
+  ],
+  "blocks": [
+    {
+      "type": "timeline_step",
+      "name": "Timeline Step",
+      "settings": [
+        { "type": "text", "id": "week", "label": "Week label", "default": "Week 1–2" },
+        { "type": "textarea", "id": "description", "label": "Description" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "timeline_step", "settings": { "week": "Week 1–2", "description": "Less stress eating. Cortisol response starts to regulate." } },
+      { "type": "timeline_step", "settings": { "week": "Week 2–3", "description": "Better digestion. Bloating subsides as microbiome shifts." } },
+      { "type": "timeline_step", "settings": { "week": "Week 3–4", "description": "Clearer mood. Gut-brain serotonin pathway improving." } },
+      { "type": "timeline_step", "settings": { "week": "Month 2+", "description": "Gut-brain axis rebalanced. Cravings manageable. Energy consistent." } }
+    ]
+  },
+  "presets": [{ "name": "100Cal ICP Gut" }]
+}
+{% endschema %}
